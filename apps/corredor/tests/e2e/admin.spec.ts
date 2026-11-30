@@ -9,9 +9,9 @@ test("painel de exemplo: abre só leitura, com números, filas e mapa; sai pelo 
   await page.goto("/admin/demo");
   await expect(page).toHaveURL(/\/admin$/);
   await expect(page.getByRole("status").filter({ hasText: "painel de exemplo" })).toContainText("nada pode ser alterado");
-  await expect(page.getByRole("heading", { name: "visão geral." })).toBeVisible();
-  await expect(page.getByText("precisa de você.")).toBeVisible();
-  await expect(page.getByRole("img", { name: /Mapa do Brasil: carteirinhas por estado/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "visão geral" })).toBeVisible();
+  await expect(page.getByText("precisa de você")).toBeVisible();
+  await expect(page.getByRole("img", { name: /Mapa do Brasil/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   const axe = await new AxeBuilder({ page }).analyze();
   expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);

@@ -5,6 +5,7 @@ import { audit } from "@/features/admin/audit";
 import { overview, queueCounts } from "@/features/admin/queries";
 import { BarList, DailyBars, Panel, StatCard, UfHeatMap } from "@/features/admin/ui";
 import { PageTitle } from "@/features/admin/ui";
+import { GoogleBrazilMap } from "@/features/admin/GoogleBrazilMap";
 
 export const metadata = { title: "Visão geral" };
 
@@ -46,7 +47,7 @@ export default async function AdminHome() {
             {todo.map((t) => (
               <li key={t.href}>
                 <Link href={t.href} className="flex items-center gap-4 py-3">
-                  <span className={`t-num grid h-12 min-w-12 place-items-center px-2 text-2xl font-black italic ${t.n > 0 ? "bg-pink" : "bg-acid"}`}>{t.n}</span>
+                  <span className={`t-num grid h-12 min-w-12 place-items-center px-2 text-lg font-semibold ${t.n > 0 ? "bg-red-50 text-red-700 ring-1 ring-inset ring-red-600/20" : "bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-600/20"}`}>{t.n}</span>
                   <span className="flex-1 font-bold">{t.label}</span>
                   <span aria-hidden>→</span>
                 </Link>
@@ -55,8 +56,8 @@ export default async function AdminHome() {
           </ul>
         </Panel>
         <Panel title="fundadores.">
-          <p className="t-num text-5xl font-black italic">{(k.fundadores ?? 0).toLocaleString("pt-BR")}<span className="text-xl text-black/60"> / {cap.toLocaleString("pt-BR")}</span></p>
-          <div className="mt-4 h-6 border-2 border-black bg-white"><div className="h-full origin-left bg-acid" style={{ transform: `scaleX(${fundPct / 100})` }} /></div>
+          <p className="t-num text-4xl font-semibold tabular-nums">{(k.fundadores ?? 0).toLocaleString("pt-BR")}<span className="text-xl text-black/60"> / {cap.toLocaleString("pt-BR")}</span></p>
+          <div className="mt-4 h-6 rounded-xl border border-black/10 bg-white"><div className="h-full origin-left rounded-full bg-black" style={{ transform: `scaleX(${fundPct / 100})` }} /></div>
           <p className="mt-2 text-sm text-black/75">Vagas restantes: <strong>{Math.max(0, cap - (k.fundadores ?? 0)).toLocaleString("pt-BR")}</strong>.</p>
         </Panel>
       </div>
@@ -78,10 +79,10 @@ export default async function AdminHome() {
 
       <Panel title="o brasil no nosso pace.">
         <div className="grid items-start gap-6 lg:grid-cols-[1fr_1fr]">
-          <UfHeatMap counts={o.byUf} />
+          {process.env.GOOGLE_MAPS_API_KEY ? <GoogleBrazilMap apiKey={process.env.GOOGLE_MAPS_API_KEY} counts={o.byUf} fallback={<UfHeatMap counts={o.byUf} />} /> : <UfHeatMap counts={o.byUf} />}
           <div className="space-y-6">
-            <div><p className="t-label mb-2">por região</p><BarList items={o.byRegion} /></div>
-            <div><p className="t-label mb-2">estados com mais carteirinhas</p>{o.topUf.length ? <BarList items={o.topUf} /> : <p className="text-black/70">Ainda sem carteirinhas.</p>}</div>
+            <div><p className="text-xs font-medium text-black/60 mb-2">por região</p><BarList items={o.byRegion} /></div>
+            <div><p className="text-xs font-medium text-black/60 mb-2">estados com mais carteirinhas</p>{o.topUf.length ? <BarList items={o.topUf} /> : <p className="text-black/70">Ainda sem carteirinhas.</p>}</div>
           </div>
         </div>
       </Panel>

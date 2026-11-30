@@ -17,14 +17,14 @@ export default async function Atividades({ searchParams }: { searchParams: Promi
   return (
     <>
       <PageTitle icon={Activity} title="atividades." lead="Tudo o que a equipe e o sistema fizeram, com data e hora. Serve para conferir e para desfazer com segurança." />
-      <form className="grid grid-cols-2 gap-3 border-2 border-black bg-white p-4 md:grid-cols-4 md:items-end">
-        <label><span className="t-label">quem</span><input name="quem" defaultValue={sp.quem ?? ""} placeholder="e-mail" className="mt-1 h-11 w-full border-b-2 border-black bg-transparent" /></label>
-        <label><span className="t-label">o quê</span><select name="o" defaultValue={sp.o ?? ""} className="mt-1 h-11 w-full border-b-2 border-black bg-transparent">{GROUPS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
-        <label><span className="t-label">desde</span><input name="desde" type="date" defaultValue={sp.desde ?? ""} className="mt-1 h-11 w-full border-b-2 border-black bg-transparent" /></label>
-        <button className="h-11 bg-black font-bold text-white">filtrar</button>
+      <form className="grid grid-cols-2 gap-3 rounded-xl border border-black/10 bg-white p-4 md:grid-cols-4 md:items-end">
+        <label><span className="text-xs font-medium text-black/60">quem</span><input name="quem" defaultValue={sp.quem ?? ""} placeholder="e-mail" className="rounded-lg mt-1 h-11 w-full rounded-lg border border-black/15 bg-white px-2" /></label>
+        <label><span className="text-xs font-medium text-black/60">o quê</span><select name="o" defaultValue={sp.o ?? ""} className="rounded-lg mt-1 h-11 w-full rounded-lg border border-black/15 bg-white px-2">{GROUPS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+        <label><span className="text-xs font-medium text-black/60">desde</span><input name="desde" type="date" defaultValue={sp.desde ?? ""} className="rounded-lg mt-1 h-11 w-full rounded-lg border border-black/15 bg-white px-2" /></label>
+        <button className="h-11 rounded-lg bg-black font-bold text-white">filtrar</button>
       </form>
       {list.length === 0 ? <Empty>Nada registrado com esse filtro.</Empty> : (
-        <ol className="divide-y divide-black/10 border-2 border-black bg-white">
+        <ol className="divide-y divide-black/10 rounded-xl border border-black/10 bg-white">
           {list.map((a) => (
             <li key={String(a.id)} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-2 text-sm">
               <span className="font-mono text-xs">{fmtDateTime(String(a.created_at))}</span>
@@ -38,8 +38,8 @@ export default async function Atividades({ searchParams }: { searchParams: Promi
         </ol>
       )}
       <nav aria-label="Páginas" className="flex items-center gap-3">
-        {page > 1 && <Link href={qs(page - 1)} className="border-2 border-black bg-white px-4 py-2 font-bold">← mais novas</Link>}
-        {list.length === 100 && <Link href={qs(page + 1)} className="border-2 border-black bg-white px-4 py-2 font-bold">mais antigas →</Link>}
+        {page > 1 && <Link href={qs(page - 1)} className="rounded-xl border border-black/10 bg-white px-4 py-2 font-bold">← mais novas</Link>}
+        {list.length === 100 && <Link href={qs(page + 1)} className="rounded-xl border border-black/10 bg-white px-4 py-2 font-bold">mais antigas →</Link>}
       </nav>
     </>
   );

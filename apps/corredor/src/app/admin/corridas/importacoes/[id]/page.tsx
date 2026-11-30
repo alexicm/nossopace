@@ -27,7 +27,7 @@ export default async function Importacao({ params }: { params: Promise<{ id: str
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[["linhas lidas", "rawResults"], ["importados", "imported"], ["atualizados", "updated"], ["com problema", "issues"]].map(([l, k]) => <StatCard key={k} label={l!} value={num(k!) ?? "—"} />)}
       </section>
-      {j.error ? <p className="border-2 border-pink bg-white p-3 font-bold">Erro: {String(j.error)}</p> : null}
+      {j.error ? <p className="rounded-xl border border-red-200 bg-white p-3 font-bold">Erro: {String(j.error)}</p> : null}
       {j.edition_id ? <Link href={`/admin/corridas/${j.edition_id}`} className="inline-block bg-black px-5 py-3 font-bold text-white">abrir a corrida e decidir se publica →</Link> : null}
       <div className="grid gap-6 xl:grid-cols-2">
         <Panel title="problemas encontrados.">

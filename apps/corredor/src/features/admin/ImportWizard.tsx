@@ -20,7 +20,7 @@ export function ImportWizard({ fields, disabled }: { fields: Field[]; disabled: 
   const [dist, setDist] = useState<{ mode: "column" | "fixed"; value: string }>({ mode: "fixed", value: "" });
   const [err, setErr] = useState<string | null>(null);
   const [pending, start] = useTransition();
-  const inp = "mt-1 h-11 w-full border-2 border-black/25 bg-white px-2";
+  const inp = "mt-1 h-11 w-full rounded-lg border border-black/15 bg-white px-2";
 
   const preview = () => start(async () => {
     if (!file) return;
@@ -51,21 +51,21 @@ export function ImportWizard({ fields, disabled }: { fields: Field[]; disabled: 
 
   return (
     <div className="space-y-6">
-      <section className="border-2 border-black bg-white p-5">
-        <h2 className="flex items-center gap-2 text-xl font-black italic"><span className="grid size-8 place-items-center rounded-full bg-black text-sm text-acid not-italic">1</span> o arquivo.</h2>
+      <section className="rounded-xl border border-black/10 bg-white p-5">
+        <h2 className="flex items-center gap-2 text-[15px] font-semibold"><span className="grid size-7 place-items-center rounded-full bg-black/[0.06] text-sm text-black/70">1</span> o arquivo.</h2>
         <p className="mt-1 text-sm">CSV, planilha (XLSX) ou JSON, até 8 MB. Use só arquivos que a organização ou a cronometragem autorizou.</p>
         <div className="mt-3 flex flex-wrap items-end gap-3">
-          <label className="flex h-12 cursor-pointer items-center gap-2 border-2 border-dashed border-black px-4 font-bold"><FileUp size={20} aria-hidden />{file ? file.name : "escolher arquivo"}
+          <label className="flex h-12 cursor-pointer items-center gap-2 rounded-lg border border-dashed border-black/30 px-4 font-bold"><FileUp size={20} aria-hidden />{file ? file.name : "escolher arquivo"}
             <input type="file" accept=".csv,.xlsx,.json,text/csv" className="sr-only" disabled={disabled} onChange={(e) => { setFile(e.target.files?.[0] ?? null); setPrev(null); }} /></label>
-          <label><span className="t-label">separador (CSV)</span><select value={delimiter} onChange={(e) => setDelimiter(e.target.value)} className="mt-1 block h-11 border-2 border-black/25 px-2"><option value="">descobrir sozinho</option><option value=",">vírgula</option><option value=";">ponto e vírgula</option><option value="	">tab</option></select></label>
-          <button type="button" onClick={preview} disabled={disabled || !file || pending} className="h-12 bg-black px-5 font-bold text-white disabled:opacity-40">{pending && !prev ? "lendo…" : "ler arquivo"}</button>
+          <label><span className="text-xs font-medium text-black/60">separador (CSV)</span><select value={delimiter} onChange={(e) => setDelimiter(e.target.value)} className="rounded-lg mt-1 block h-11 rounded-lg border border-black/15 px-2"><option value="">descobrir sozinho</option><option value=",">vírgula</option><option value=";">ponto e vírgula</option><option value="	">tab</option></select></label>
+          <button type="button" onClick={preview} disabled={disabled || !file || pending} className="h-12 rounded-lg bg-black px-5 font-bold text-white disabled:opacity-40">{pending && !prev ? "lendo…" : "ler arquivo"}</button>
         </div>
       </section>
 
       {prev && (
         <>
-          <section className="border-2 border-black bg-white p-5">
-            <h2 className="flex items-center gap-2 text-xl font-black italic"><span className="grid size-8 place-items-center rounded-full bg-black text-sm text-acid not-italic">2</span> as colunas.</h2>
+          <section className="rounded-xl border border-black/10 bg-white p-5">
+            <h2 className="flex items-center gap-2 text-[15px] font-semibold"><span className="grid size-7 place-items-center rounded-full bg-black/[0.06] text-sm text-black/70">2</span> as colunas.</h2>
             <p className="mt-1 text-sm">Achamos <strong>{prev.total.toLocaleString("pt-BR")} linhas</strong>. Já adivinhamos algumas colunas: confira. Obrigatórios: <strong>nome</strong>, <strong>distância</strong> e <strong>um tempo</strong>.</p>
             <div className="mt-4 grid gap-3 md:grid-cols-3">
               {fields.filter((f) => f.key !== "distanceLabel").map((f) => (
@@ -80,12 +80,12 @@ export function ImportWizard({ fields, disabled }: { fields: Field[]; disabled: 
               </div>
             </div>
             <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[600px] text-left text-xs"><caption className="sr-only">Primeiras linhas do arquivo</caption>
-              <thead><tr>{prev.headers.map((h) => <th key={h} className="border-b-2 border-black px-2 py-1 font-mono">{h}</th>)}</tr></thead>
+              <thead><tr>{prev.headers.map((h) => <th key={h} className="border-b border-black/10 px-2 py-1 font-mono">{h}</th>)}</tr></thead>
               <tbody>{prev.sample.map((r, i) => <tr key={i} className="border-b border-black/10">{prev.headers.map((h) => <td key={h} className="px-2 py-1">{r[h]}</td>)}</tr>)}</tbody></table></div>
           </section>
 
-          <section className="border-2 border-black bg-white p-5">
-            <h2 className="flex items-center gap-2 text-xl font-black italic"><span className="grid size-8 place-items-center rounded-full bg-black text-sm text-acid not-italic">3</span> a corrida.</h2>
+          <section className="rounded-xl border border-black/10 bg-white p-5">
+            <h2 className="flex items-center gap-2 text-[15px] font-semibold"><span className="grid size-7 place-items-center rounded-full bg-black/[0.06] text-sm text-black/70">3</span> a corrida.</h2>
             <div className="mt-3 grid gap-3 md:grid-cols-3">
               <label className="md:col-span-2"><span className="text-sm font-bold">Nome da corrida</span><input value={ev.eventName} onChange={(e) => setEv({ ...ev, eventName: e.target.value })} className={inp} /></label>
               <label><span className="text-sm font-bold">Ano</span><input type="number" value={ev.year} onChange={(e) => setEv({ ...ev, year: e.target.value })} className={inp} /></label>

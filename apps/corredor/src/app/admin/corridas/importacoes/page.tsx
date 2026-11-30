@@ -19,7 +19,7 @@ export default async function Importacoes() {
           const s = JOB[String(j.status)] ?? (["mute", String(j.status)] as const);
           const st = (j.stats ?? {}) as Record<string, number>;
           return (
-            <li key={String(j.id)}><Link href={`/admin/corridas/importacoes/${j.id}`} className="flex flex-wrap items-center gap-3 border-2 border-black bg-white p-3 hover:shadow-[4px_4px_0_#000]">
+            <li key={String(j.id)}><Link href={`/admin/corridas/importacoes/${j.id}`} className="flex flex-wrap items-center gap-3 rounded-xl border border-black/10 bg-white p-3 hover:border-black/25">
               <StatusTag tone={s[0]}>{s[1]}</StatusTag>
               <span className="font-bold">{String(j.event ?? j.input_file_name ?? j.input_url ?? "importação")} {j.year ? String(j.year) : ""}</span>
               <span className="text-sm text-black/70">{String(j.input_file_name ?? j.source_id)}{st.imported != null ? ` · ${st.imported} importados` : ""}</span>

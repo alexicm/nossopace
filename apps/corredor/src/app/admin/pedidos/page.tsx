@@ -29,12 +29,12 @@ export default async function Pedidos({ searchParams }: { searchParams: Promise<
       <nav aria-label="Filas" className="flex flex-wrap gap-2">
         {TABS.map((t, i) => (
           <Link key={t.k} href={`/admin/pedidos?fila=${t.k}`} aria-current={fila === t.k ? "page" : undefined}
-            className={`flex h-11 items-center gap-2 px-4 text-sm font-bold ${fila === t.k ? "bg-black text-white" : "border-2 border-black bg-white"}`}>
+            className={`flex h-11 items-center gap-2 px-4 text-sm font-bold ${fila === t.k ? "rounded-lg bg-black text-white" : "rounded-xl border border-black/10 bg-white"}`}>
             {t.label} <span className="t-num font-mono">{counts[i]}</span>
           </Link>
         ))}
       </nav>
-      {!allowed && <p className="bg-sun p-3 text-sm font-bold">{staff.demo ? "Painel de exemplo: você vê a fila, mas os botões não funcionam." : "Seu papel só permite ver esta fila."}</p>}
+      {!allowed && <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">{staff.demo ? "Painel de exemplo: você vê a fila, mas os botões não funcionam." : "Seu papel só permite ver esta fila."}</p>}
 
       {list.length === 0 ? <Empty>Nenhum pedido nesta fila. Tudo em dia!</Empty> : (
         <ul className="space-y-4">
@@ -44,16 +44,16 @@ export default async function Pedidos({ searchParams }: { searchParams: Promise<
             const t = (c.official_time_ms ?? c.gross_time_ms ?? c.net_time_ms ?? c.reported_time_ms) as number | null;
             const st = String(c.status);
             return (
-              <li key={`${c.athlete_id}-${c.result_id}`} data-claim className="border-2 border-black bg-white">
+              <li key={`${c.athlete_id}-${c.result_id}`} data-claim className="rounded-xl border border-black/10 bg-white">
                 <div className="grid gap-4 p-5 md:grid-cols-2">
                   <div>
-                    <p className="t-label">quem pediu</p>
-                    <p className="text-lg font-black">{String(c.claimant)}</p>
+                    <p className="text-xs font-medium text-black/60">quem pediu</p>
+                    <p className="text-base font-semibold">{String(c.claimant)}</p>
                     <p className="t-num font-mono text-xs">carteirinha {String(c.registration_number)} · pediu em {fmtDateTime(String(c.created_at))}</p>
                   </div>
                   <div>
-                    <p className="t-label">o resultado</p>
-                    <p className="text-lg font-black">{String(c.result_name)}</p>
+                    <p className="text-xs font-medium text-black/60">o resultado</p>
+                    <p className="text-base font-semibold">{String(c.result_name)}</p>
                     <p className="text-sm">{String(c.event)} {String(c.year)} · {String(c.distance)} · <strong className="t-num">{formatRaceTime(t)}</strong></p>
                   </div>
                 </div>
@@ -71,11 +71,11 @@ export default async function Pedidos({ searchParams }: { searchParams: Promise<
                     <input type="hidden" name="athleteId" value={String(c.athlete_id)} />
                     <input type="hidden" name="resultId" value={String(c.result_id)} />
                     <label className="min-w-0 flex-1"><span className="sr-only">Motivo ou recado</span>
-                      <input name="reason" placeholder="motivo ou recado (vai no e-mail)" disabled={!allowed} className="h-11 w-full border border-black/30 bg-white px-3 text-sm" />
+                      <input name="reason" placeholder="motivo ou recado (vai no e-mail)" disabled={!allowed} className="rounded-lg h-11 w-full border border-black/30 bg-white px-3 text-sm" />
                     </label>
-                    <button name="decision" value="APPROVED" disabled={!allowed} className="h-11 bg-black px-4 text-sm font-bold text-white disabled:opacity-40">aprovar</button>
-                    <button name="decision" value="EVIDENCE_REQUESTED" disabled={!allowed} className="h-11 border-2 border-black bg-sun px-4 text-sm font-bold disabled:opacity-40">pedir comprovante</button>
-                    <button name="decision" value="REJECTED" disabled={!allowed} className="h-11 border-2 border-black bg-white px-4 text-sm font-bold disabled:opacity-40">recusar</button>
+                    <button name="decision" value="APPROVED" disabled={!allowed} className="h-11 rounded-lg bg-black px-4 text-sm font-bold text-white disabled:opacity-40">aprovar</button>
+                    <button name="decision" value="EVIDENCE_REQUESTED" disabled={!allowed} className="h-11 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 px-4 text-sm font-semibold disabled:opacity-40">pedir comprovante</button>
+                    <button name="decision" value="REJECTED" disabled={!allowed} className="h-11 rounded-xl border border-black/10 bg-white px-4 text-sm font-semibold disabled:opacity-40">recusar</button>
                   </form>
                 )}
               </li>

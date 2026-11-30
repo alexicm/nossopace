@@ -24,16 +24,16 @@ export default async function AdminEmpresas({ searchParams }: { searchParams: Pr
       <nav aria-label="Caminho" className="flex flex-wrap gap-2">
         {[["", "todas"], ["parceria", TRACKS.parceria], ["apoio_atletas", TRACKS.apoio_atletas]].map(([k, l]) => (
           <Link key={k} href={k ? `/admin/empresas?caminho=${k}` : "/admin/empresas"} aria-current={(track ?? "") === k ? "page" : undefined}
-            className={`flex h-11 items-center px-4 text-sm font-bold ${(track ?? "") === k ? "bg-black text-white" : "border-2 border-black bg-white"}`}>{l}</Link>
+            className={`flex h-11 items-center px-4 text-sm font-bold ${(track ?? "") === k ? "rounded-lg bg-black text-white" : "rounded-xl border border-black/10 bg-white"}`}>{l}</Link>
         ))}
       </nav>
-      {!allowed && <p className="bg-sun p-3 text-sm font-bold">{staff.demo ? "Painel de exemplo: nada pode ser alterado." : "Seu papel só permite ver."}</p>}
+      {!allowed && <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">{staff.demo ? "Painel de exemplo: nada pode ser alterado." : "Seu papel só permite ver."}</p>}
       <div className="grid gap-4 xl:grid-cols-4">
         {COLS.map(([st, label]) => {
           const col = leads.filter((l) => l.status === st);
           return (
-            <section key={st} aria-label={label} className="min-w-0 border-2 border-black bg-white/60">
-              <h2 className="flex items-center justify-between border-b-2 border-black bg-white px-3 py-2 font-black italic">{label}<span className="t-num font-mono text-sm not-italic">{col.length}</span></h2>
+            <section key={st} aria-label={label} className="min-w-0 rounded-xl border border-black/10 bg-white/60">
+              <h2 className="flex items-center justify-between border-b border-black/10 bg-white px-3 py-2 font-semibold">{label}<span className="t-num font-mono text-sm not-italic">{col.length}</span></h2>
               <ul className="space-y-3 p-3">
                 {col.length === 0 && <li className="text-sm text-black/60">—</li>}
                 {col.map((l) => {
@@ -41,7 +41,7 @@ export default async function AdminEmpresas({ searchParams }: { searchParams: Pr
                   return (
                     <li key={String(l.id)} data-lead className="border border-black/20 bg-white p-3 text-sm">
                       <div className="flex flex-wrap gap-1">{l.track === "apoio_atletas" ? <StatusTag tone="info">apoio a atletas</StatusTag> : <StatusTag tone="mute">parceria</StatusTag>}{l.cnpj ? <StatusTag tone={cd?.status === "ATIVA" ? "ok" : "wait"}>CNPJ</StatusTag> : null}</div>
-                      <p className="mt-1 text-base font-black">{String(l.company)}</p>
+                      <p className="mt-1 text-base font-semibold">{String(l.company)}</p>
                       <p>{String(l.contact_name)}{l.contact_role ? ` · ${l.contact_role}` : ""}</p>
                       <p className="break-all"><a href={`mailto:${l.email}`} className="underline">{String(l.email)}</a>{l.phone ? ` · ${l.phone}` : ""}</p>
                       {l.cnpj ? <p className="font-mono text-xs">{maskCnpj(String(l.cnpj))}{cd?.razao_social ? ` · ${cd.razao_social}` : ""}</p> : null}
@@ -52,7 +52,7 @@ export default async function AdminEmpresas({ searchParams }: { searchParams: Pr
                         <input type="hidden" name="id" value={String(l.id)} />
                         <label className="block"><span className="sr-only">Anotação</span><textarea name="note" rows={2} defaultValue={(l.owner_note as string) ?? ""} placeholder="anotação da equipe" disabled={!allowed} className="w-full border border-black/25 p-1.5 text-sm" /></label>
                         <div className="flex flex-wrap gap-1">
-                          <button name="status" value={st} disabled={!allowed} className="border border-black px-2 py-1 text-xs font-bold disabled:opacity-40">salvar nota</button>
+                          <button name="status" value={st} disabled={!allowed} className="border border-black px-2 py-1 text-xs font-semibold disabled:opacity-40">salvar nota</button>
                           {NEXT[st] && <button name="status" value={NEXT[st]!} disabled={!allowed} className="bg-black px-2 py-1 text-xs font-bold text-white disabled:opacity-40">mover para “{LEAD_STATUS[NEXT[st] as keyof typeof LEAD_STATUS]}” →</button>}
                         </div>
                       </form>

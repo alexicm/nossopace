@@ -46,10 +46,10 @@ test("corridas: criar, importar CSV, publicar e tirar do ranking", async ({ page
   await page.getByRole("button", { name: "publicar no ranking" }).click();
   await expect(page.getByText("no ranking").first()).toBeVisible();
   await page.getByRole("button", { name: "tirar do ranking" }).click(); // sem motivo: recusa
-  await expect(page.getByText("está no ranking.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "está no ranking", exact: true })).toBeVisible();
   await page.getByPlaceholder(/motivo para tirar/).fill("FIXTURE conferência");
   await page.getByRole("button", { name: "tirar do ranking" }).click();
-  await expect(page.getByText("fora do ranking.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "fora do ranking", exact: true })).toBeVisible();
   await expect(page.getByText(/tirou do ranking/)).toBeVisible();
 });
 

@@ -16,11 +16,11 @@ export default async function AdminAssessorias({ searchParams }: { searchParams:
   return (
     <>
       <PageTitle icon={Flag} title="assessorias." lead="Cadastros de assessorias, clubes e grupos. Confira, aprove ou peça ajuste." />
-      <form className="grid grid-cols-2 gap-3 border-2 border-black bg-white p-4 md:grid-cols-5 md:items-end">
-        <label className="col-span-2"><span className="t-label">procurar</span><input name="q" defaultValue={sp.q ?? ""} placeholder="nome, instagram ou cidade" className="mt-1 h-11 w-full border-b-2 border-black bg-transparent" /></label>
-        <label><span className="t-label">situação</span><select name="status" defaultValue={sp.status ?? ""} className="mt-1 h-11 w-full border-b-2 border-black bg-transparent"><option value="">todas</option><option value="EM_ANALISE">em análise</option><option value="APROVADA">aprovadas</option><option value="RECUSADA">recusadas</option></select></label>
-        <label><span className="t-label">nível</span><select name="nivel" defaultValue={sp.nivel ?? ""} className="mt-1 h-11 w-full border-b-2 border-black bg-transparent"><option value="">todos</option>{Object.entries(LV).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
-        <label><span className="t-label">estado</span><select name="uf" defaultValue={sp.uf ?? ""} className="mt-1 h-11 w-full border-b-2 border-black bg-transparent"><option value="">todos</option>{UFS.map((u) => <option key={u}>{u}</option>)}</select></label>
+      <form className="grid grid-cols-2 gap-3 rounded-xl border border-black/10 bg-white p-4 md:grid-cols-5 md:items-end">
+        <label className="col-span-2"><span className="text-xs font-medium text-black/60">procurar</span><input name="q" defaultValue={sp.q ?? ""} placeholder="nome, instagram ou cidade" className="rounded-lg mt-1 h-11 w-full rounded-lg border border-black/15 bg-white px-2" /></label>
+        <label><span className="text-xs font-medium text-black/60">situação</span><select name="status" defaultValue={sp.status ?? ""} className="rounded-lg mt-1 h-11 w-full rounded-lg border border-black/15 bg-white px-2"><option value="">todas</option><option value="EM_ANALISE">em análise</option><option value="APROVADA">aprovadas</option><option value="RECUSADA">recusadas</option></select></label>
+        <label><span className="text-xs font-medium text-black/60">nível</span><select name="nivel" defaultValue={sp.nivel ?? ""} className="rounded-lg mt-1 h-11 w-full rounded-lg border border-black/15 bg-white px-2"><option value="">todos</option>{Object.entries(LV).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+        <label><span className="text-xs font-medium text-black/60">estado</span><select name="uf" defaultValue={sp.uf ?? ""} className="rounded-lg mt-1 h-11 w-full rounded-lg border border-black/15 bg-white px-2"><option value="">todos</option>{UFS.map((u) => <option key={u}>{u}</option>)}</select></label>
         <button className="col-span-2 h-11 bg-black font-bold text-white md:col-span-5 md:justify-self-start md:px-8">filtrar</button>
       </form>
       <p className="font-mono text-sm">{list.length} assessoria(s){waiting ? ` · ${waiting} esperando você` : ""}</p>
@@ -30,9 +30,9 @@ export default async function AdminAssessorias({ searchParams }: { searchParams:
             const st = ST[String(c.status)] ?? ST.EM_ANALISE!;
             return (
               <li key={String(c.id)}>
-                <Link href={`/admin/assessorias/${c.id}`} className="block border-2 border-black bg-white p-4 transition-transform hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#000]">
+                <Link href={`/admin/assessorias/${c.id}`} className="block rounded-xl border border-black/10 bg-white p-4 transition-transform hover:border-black/25">
                   <div className="flex flex-wrap items-center gap-2"><StatusTag tone={st[0]}>{st[1]}</StatusTag><StatusTag tone={c.level === "CNPJ_VERIFICADO" ? "ok" : "mute"}>{LV[String(c.level)]}</StatusTag>{c.cnpj_status ? <StatusTag tone={c.cnpj_status === "ATIVA" ? "info" : "wait"}>CNPJ {c.cnpj_status === "ATIVA" ? "ativo" : "a conferir"}</StatusTag> : <StatusTag tone="mute">sem CNPJ</StatusTag>}</div>
-                  <p className="mt-2 text-lg font-black">{String(c.name)}</p>
+                  <p className="mt-2 text-base font-semibold">{String(c.name)}</p>
                   <p className="text-sm">{KINDS[c.kind as keyof typeof KINDS]} · {String(c.city)}/{String(c.uf).trim()}{c.instagram ? ` · @${c.instagram}` : ""}{c.members_range ? ` · ${c.members_range} alunos` : ""}</p>
                   <p className="mt-1 font-mono text-xs text-black/70">desde {fmtDate(String(c.created_at))} · {Number(c.aliases)} nome(s) de equipe ligado(s)</p>
                 </Link>

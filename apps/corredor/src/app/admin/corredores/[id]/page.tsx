@@ -21,14 +21,14 @@ export default async function Corredor({ params }: { params: Promise<{ id: strin
   const st = ACCOUNT[String(r.status)] ?? (["mute", String(r.status)] as const);
   const row = (k: string, v: unknown) => <div className="grid grid-cols-[10rem_1fr] gap-2 border-b border-black/10 py-2 text-sm"><dt className="text-black/70">{k}</dt><dd className="font-bold">{v === null || v === undefined || v === "" ? "—" : String(v)}</dd></div>;
   const yes = (b: unknown) => (b ? "sim" : "não");
-  const btn = "h-11 px-4 text-sm font-bold disabled:opacity-40";
+  const btn = "h-11 px-4 text-sm font-semibold disabled:opacity-40";
   return (
     <>
       <Link href="/admin/corredores" className="text-sm font-bold underline">← todos os corredores</Link>
       <PageTitle icon={Users} title={`${String(r.display_name ?? r.full_name ?? "sem nome")}.`} lead={`${String(r.email)} · conta criada em ${fmtDateTime(String(r.created_at))}`}>
         <div className="flex flex-wrap gap-2"><StatusTag tone={st[0]}>{st[1]}</StatusTag>{r.founder_number ? <StatusTag tone="ok">fundador nº {String(r.founder_number)}</StatusTag> : null}</div>
       </PageTitle>
-      {!allowed && <p className="bg-sun p-3 text-sm font-bold">{staff.demo ? "Painel de exemplo: nada pode ser alterado." : "Seu papel só permite ver."}</p>}
+      {!allowed && <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">{staff.demo ? "Painel de exemplo: nada pode ser alterado." : "Seu papel só permite ver."}</p>}
 
       <div className="grid gap-6 xl:grid-cols-2">
         <Panel title="carteirinha.">
@@ -43,14 +43,14 @@ export default async function Corredor({ params }: { params: Promise<{ id: strin
                   <button name="status" value="ACTIVE" disabled={!allowed} className={`${btn} bg-black text-white`}>reativar carteirinha</button>
                 ) : (
                   <>
-                    <label className="min-w-0 flex-1"><span className="sr-only">Motivo da suspensão</span><input name="reason" placeholder="motivo (obrigatório para suspender)" disabled={!allowed} className="h-11 w-full border-2 border-black/25 px-2" /></label>
-                    <button name="status" value="SUSPENDED" disabled={!allowed} className={`${btn} border-2 border-black bg-pink`}>suspender carteirinha</button>
+                    <label className="min-w-0 flex-1"><span className="sr-only">Motivo da suspensão</span><input name="reason" required minLength={3} placeholder="motivo (obrigatório para suspender)" disabled={!allowed} className="rounded-lg h-11 w-full rounded-lg border border-black/15 px-2" /></label>
+                    <button name="status" value="SUSPENDED" disabled={!allowed} className={`${btn} rounded-lg border border-red-200 bg-red-50 text-red-700`}>suspender carteirinha</button>
                   </>
                 )}
               </form>
-              <form action={rotateTokenStaffAction}><input type="hidden" name="profileId" value={id} /><button disabled={!allowed} className={`${btn} border-2 border-black`}>trocar o QR (o antigo para de funcionar)</button></form>
+              <form action={rotateTokenStaffAction}><input type="hidden" name="profileId" value={id} /><button disabled={!allowed} className={`${btn} rounded-lg border border-black/15`}>trocar o QR (o antigo para de funcionar)</button></form>
               <form action={renameRunnerAction} className="flex gap-2"><input type="hidden" name="profileId" value={id} />
-                <label className="min-w-0 flex-1"><span className="sr-only">Nome na carteirinha</span><input name="name" defaultValue={String(r.display_name ?? "")} disabled={!allowed} className="h-11 w-full border-2 border-black/25 px-2" /></label>
+                <label className="min-w-0 flex-1"><span className="sr-only">Nome na carteirinha</span><input name="name" defaultValue={String(r.display_name ?? "")} disabled={!allowed} className="rounded-lg h-11 w-full rounded-lg border border-black/15 px-2" /></label>
                 <button disabled={!allowed} className={`${btn} bg-black text-white`}>corrigir nome</button></form>
             </div>
           ) : <p className="mt-3 text-sm">Cadastro parado no passo {String(r.onboarding_step)} de 7: ainda sem carteirinha.</p>}

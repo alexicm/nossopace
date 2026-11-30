@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Logo } from "@/components/ui/Logo";
 import { requireStaff } from "@/features/admin/access";
-import { AdminNav } from "@/features/admin/AdminNav";
+import { AdminShell } from "@/features/admin/AdminNav";
 import { queueCounts } from "@/features/admin/queries";
 import { ROLE_LABEL } from "@/features/admin/roles";
 
@@ -17,27 +17,23 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const staff = await requireStaff();
   const counts = await queueCounts();
   return (
-    <div className="min-h-[100svh] bg-offwhite text-black">
+    <div className="min-h-[100svh] bg-[#F6F5F2] text-black">
       {staff.demo && (
-        <div role="status" className="bg-black px-[var(--margin)] py-2 text-center font-mono text-xs uppercase tracking-wider text-white">
-          <span className="mr-2 inline-block bg-acid px-1.5 text-black">painel de exemplo</span>
-          dados simulados · você pode olhar tudo, mas nada pode ser alterado
+        <div role="status" className="border-b border-amber-200 bg-amber-50 px-[var(--margin)] py-2 text-center text-xs text-amber-900">
+          <strong className="font-semibold">Painel de exemplo</strong> · dados simulados · você pode olhar tudo, mas nada pode ser alterado
         </div>
       )}
-      <header className="grid-ed h-[var(--header-h)] items-center border-b border-black/15 bg-white">
-        <Link href="/admin" className="col-span-2 flex items-center gap-3">
-          <Logo compact className="text-[18px]" /><span className="hidden font-mono text-xs uppercase sm:inline">painel</span>
-        </Link>
-        <div className="col-span-2 col-start-3 flex items-center justify-end gap-3 text-sm md:col-span-4 md:col-start-5 lg:col-span-6 lg:col-start-7">
-          <span className="hidden text-right leading-tight md:block"><span className="block font-bold">{staff.demo ? "visitante" : staff.actor}</span><span className="font-mono text-[11px] uppercase text-black/70">{ROLE_LABEL[staff.role]}</span></span>
-          <Link href="/" className="hidden underline sm:inline">ver site</Link>
-          <a href="/admin/sair" className="border border-black px-3 py-1.5 font-bold">{staff.demo ? "sair do exemplo" : "sair"}</a>
+      <header className="sticky top-0 z-40 border-b border-black/10 bg-white/90 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-4 px-[var(--margin)]">
+          <Link href="/admin" className="flex items-center gap-3"><Logo compact className="text-[16px]" /><span className="rounded-md bg-black/[0.05] px-2 py-0.5 text-xs font-medium text-black/60">painel</span></Link>
+          <div className="flex items-center gap-3 text-sm">
+            <span className="hidden text-right leading-tight md:block"><span className="block text-[13px] font-medium">{staff.demo ? "visitante" : staff.actor}</span><span className="text-[11px] text-black/60">{ROLE_LABEL[staff.role]}</span></span>
+            <Link href="/" className="hidden rounded-lg px-3 py-1.5 text-black/70 hover:bg-black/[0.04] sm:inline">ver site</Link>
+            <a href="/admin/sair" className="rounded-lg border border-black/15 px-3 py-1.5 font-medium hover:border-black/30">{staff.demo ? "sair do exemplo" : "sair"}</a>
+          </div>
         </div>
       </header>
-      <div className="grid-ed gap-y-6 py-6 lg:py-8">
-        <aside className="col-span-full lg:col-span-3"><AdminNav counts={counts} ready={READY} /></aside>
-        <main id="conteudo" className="col-span-full min-w-0 space-y-8 lg:col-span-9">{children}</main>
-      </div>
+      <AdminShell counts={counts} ready={READY}>{children}</AdminShell>
     </div>
   );
 }

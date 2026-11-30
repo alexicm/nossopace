@@ -20,7 +20,7 @@ export default async function Edicao({ params }: { params: Promise<{ id: string 
   const edit = can(staff.role, "races.edit");
   const pub = can(staff.role, "results.publish");
   const total = e.distances.reduce((a, d) => a + Number(d.results), 0);
-  const btn = "h-11 px-4 text-sm font-bold disabled:opacity-40";
+  const btn = "h-11 px-4 text-sm font-semibold disabled:opacity-40";
   return (
     <>
       <Link href="/admin/corridas" className="text-sm font-bold underline">← todas as corridas</Link>
@@ -33,9 +33,9 @@ export default async function Edicao({ params }: { params: Promise<{ id: string 
       <Panel title={e.published ? "está no ranking." : "fora do ranking."}>
         <form action={publishAction} className="flex flex-wrap items-center gap-2">
           <input type="hidden" name="editionId" value={id} />
-          <label className="min-w-0 flex-1"><span className="sr-only">Comentário</span><input name="comment" placeholder={e.published ? "motivo para tirar do ranking (obrigatório)" : "comentário (ex.: autorização da cronometragem)"} disabled={!pub} className="h-11 w-full border-2 border-black/25 px-2" /></label>
+          <label className="min-w-0 flex-1"><span className="sr-only">Comentário</span><input name="comment" required={!!e.published} minLength={e.published ? 5 : undefined} placeholder={e.published ? "motivo para tirar do ranking (obrigatório)" : "comentário (ex.: autorização da cronometragem)"} disabled={!pub} className="rounded-lg h-11 w-full rounded-lg border border-black/15 px-2" /></label>
           {e.published
-            ? <button name="publish" value="0" disabled={!pub} className={`${btn} border-2 border-black bg-pink`}>tirar do ranking</button>
+            ? <button name="publish" value="0" disabled={!pub} className={`${btn} rounded-lg border border-red-200 bg-red-50 text-red-700`}>tirar do ranking</button>
             : <button name="publish" value="1" disabled={!pub || total === 0} className={`${btn} bg-black text-white`}>publicar no ranking</button>}
         </form>
         {total === 0 && !e.published && <p className="mt-2 text-sm">Importe os resultados antes de publicar.</p>}
@@ -48,9 +48,9 @@ export default async function Edicao({ params }: { params: Promise<{ id: string 
           {e.distances.length === 0 && <p className="text-sm text-black/70">Nenhuma distância ainda.</p>}
           <form action={addDistanceAction} className="mt-3 flex flex-wrap items-end gap-2">
             <input type="hidden" name="editionId" value={id} />
-            <label><span className="t-label">distância</span><select name="std" disabled={!edit} className="mt-1 block h-11 border-2 border-black/25 px-2"><option value="">outra</option>{Object.entries(STD).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
-            <label><span className="t-label">nome (se outra)</span><input name="label" placeholder="ex.: 15 km" disabled={!edit} className="mt-1 block h-11 w-28 border-2 border-black/25 px-2" /></label>
-            <label><span className="t-label">km</span><input name="km" inputMode="decimal" placeholder="15" disabled={!edit} className="mt-1 block h-11 w-20 border-2 border-black/25 px-2" /></label>
+            <label><span className="text-xs font-medium text-black/60">distância</span><select name="std" disabled={!edit} className="rounded-lg mt-1 block h-11 rounded-lg border border-black/15 px-2"><option value="">outra</option>{Object.entries(STD).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+            <label><span className="text-xs font-medium text-black/60">nome (se outra)</span><input name="label" placeholder="ex.: 15 km" disabled={!edit} className="rounded-lg mt-1 block h-11 w-28 rounded-lg border border-black/15 px-2" /></label>
+            <label><span className="text-xs font-medium text-black/60">km</span><input name="km" inputMode="decimal" placeholder="15" disabled={!edit} className="rounded-lg mt-1 block h-11 w-20 rounded-lg border border-black/15 px-2" /></label>
             <button disabled={!edit} className={`${btn} bg-black text-white`}>adicionar</button>
           </form>
         </Panel>
@@ -59,7 +59,7 @@ export default async function Edicao({ params }: { params: Promise<{ id: string 
         </Panel>
       </div>
 
-      <h2 className="text-xl font-black italic">dados da corrida.</h2>
+      <h2 className="text-[15px] font-semibold">dados da corrida.</h2>
       <EditionForm e={e} disabled={!edit} />
     </>
   );

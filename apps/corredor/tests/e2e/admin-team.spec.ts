@@ -25,7 +25,7 @@ test("equipe: dar acesso só de leitura, conferir que nada grava e tirar o acess
   const v = await ctx.newPage();
   await login(v, viewer);
   await v.goto("/admin");
-  await expect(v.getByRole("heading", { name: "visão geral." })).toBeVisible();
+  await expect(v.getByRole("heading", { name: "visão geral" })).toBeVisible();
   await expect(v.getByText("só leitura").first()).toBeVisible();
   await v.goto("/admin/corridas/nova");
   await expect(v.getByText("Seu papel só permite ver.")).toBeVisible();
