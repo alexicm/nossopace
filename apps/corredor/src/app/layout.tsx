@@ -10,7 +10,7 @@ import { SIMULATED_DATA } from "@/lib/server/simulation";
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND.domain),
   title: { default: `${BRAND.name} · o pace é seu. o movimento é nosso.`, template: `%s · ${BRAND.name}` },
-  description: "A carteirinha digital de quem corre no Brasil. Grátis. Guarde seus tempos, ganhe medalhas e veja seu lugar no ranking. O pace é seu. O movimento é nosso.",
+  description: "O ranking da corrida de rua do Brasil. Grátis. Coloque suas melhores marcas e veja seu lugar na sua cidade, no seu estado e no Brasil. O pace é seu. O movimento é nosso.",
   openGraph: { type: "website", locale: "pt_BR", siteName: BRAND.name, images: ["/og.png"] },
   icons: { icon: BRAND.logos.icon, apple: BRAND.logos.icon },
 };

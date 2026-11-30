@@ -32,7 +32,7 @@ export const normalizeEmail = (e: string) => e.trim().toLowerCase();
 export async function requestCode(emailRaw: string, ipHint: string): Promise<{ ok: true; devCode?: string } | { ok: false; error: string }> {
   if (!SIGNUP_OPEN) return { ok: false, error: "O cadastro ainda não está aberto." };
   const email = normalizeEmail(emailRaw);
-  if (!(await rateLimit("otp-email", email, 5, 3600)) || !(await rateLimit("otp-ip", ipHint, 20, 3600))) {
+  if (!(await rateLimit("otp-email", email, 5, 3600)) || !(await rateLimit("otp-ip", ipHint, process.env.NODE_ENV === "production" ? 20 : 200, 3600))) {
     return { ok: false, error: "Muitas tentativas. Aguarde alguns minutos e tente de novo." };
   }
   const code = otpCode();

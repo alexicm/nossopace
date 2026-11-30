@@ -1,4 +1,4 @@
-import { IdCard, Medal, Trophy } from "lucide-react";
+import { IdCard, MapPinned, Trophy } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 
 /**
@@ -6,9 +6,9 @@ import { ButtonLink } from "@/components/ui/Button";
  * um desenho grande + uma palavra-chave + uma frase curta. Mesma ordem e mesmos desenhos no resto do site.
  */
 export const PILLARS = [
-  { icon: IdCard, word: "carteirinha", title: "Sua carteirinha de corredor", text: "Com seu nome, sua cidade e um número só seu. De graça." },
-  { icon: Medal, word: "corridas", title: "Suas corridas num lugar só", text: "Seus tempos, medalhas e certificados guardados para sempre." },
-  { icon: Trophy, word: "ranking", title: "Seu lugar no ranking do Brasil", text: "Veja seu tempo ao lado de quem corre na sua cidade e no país." },
+  { icon: Trophy, word: "marcas", title: "Suas melhores marcas", text: "Seus melhores tempos de 5, 10, 21 e 42 km, num lugar só." },
+  { icon: MapPinned, word: "ranking", title: "Seu lugar no ranking", text: "Veja onde você está na sua cidade, no seu estado e no Brasil." },
+  { icon: IdCard, word: "carteirinha", title: "De brinde: sua carteirinha", text: "Com seu nome e um número de corredor só seu. Grátis." },
 ] as const;
 
 export function WhatIsIt() {
@@ -18,7 +18,7 @@ export function WhatIsIt() {
         <div className="col-span-full lg:col-span-9">
           <p className="t-label mb-5">o que é o nosso pace?</p>
           <h2 id="what-title" className="text-[clamp(2.2rem,5.6vw,4.6rem)] font-black italic leading-[0.95] tracking-[-0.04em]">
-            a carteirinha digital de quem corre no brasil. <span className="whitespace-nowrap bg-acid px-2">é grátis.</span>
+            o ranking da corrida de rua do brasil. <span className="whitespace-nowrap bg-acid px-2">é grátis.</span>
           </h2>
         </div>
 
@@ -38,8 +38,8 @@ export function WhatIsIt() {
         </ol>
 
         <div className="col-span-full flex flex-wrap items-center gap-4">
-          <ButtonLink href="/cadastro" variant="black">Quero minha carteirinha</ButtonLink>
-          <p className="text-base text-black/75">Leva 3 minutos. Não precisa pagar nada.</p>
+          <ButtonLink href="/cadastro" variant="black">Colocar minhas marcas</ButtonLink>
+          <p className="text-base text-black/75">Não achou sua prova? Você mesmo cadastra. Leva 3 minutos.</p>
         </div>
       </div>
     </section>

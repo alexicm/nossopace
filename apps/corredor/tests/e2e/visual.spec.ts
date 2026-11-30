@@ -20,7 +20,7 @@ test("landing sem overflow horizontal em todas as larguras + screenshots", async
 test("hero legível e CTA acessível desde o início (sem esperar animação)", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: /o pace é seu/ })).toBeVisible({ timeout: 3000 });
-  await expect(page.getByRole("link", { name: /Quero minha carteirinha/ }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Colocar minhas marcas/ }).first()).toBeVisible();
 });
 
 test("movimento reduzido: conteúdo completo e estático", async ({ browser }) => {

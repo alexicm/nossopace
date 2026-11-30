@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const TABS = [
-  ["/admin/corridas", "corridas"], ["/admin/corridas/nova", "+ nova corrida"], ["/admin/corridas/importar", "importar resultados"],
+  ["/admin/corridas", "corridas"], ["/admin/corridas/nova", "+ nova corrida"], ["/admin/corridas/marcas", "marcas informadas"], ["/admin/corridas/importar", "importar resultados"],
   ["/admin/corridas/importacoes", "importações"], ["/admin/corridas/guia", "guia 2026"], ["/admin/corridas/fontes", "fontes de dados"],
 ] as const;
 

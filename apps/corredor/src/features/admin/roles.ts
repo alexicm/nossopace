@@ -25,10 +25,10 @@ export const ROLE_HINT: Record<Exclude<StaffRole, "demo">, string> = {
 export type Action =
   | "claims.review" | "runners.manage" | "lgpd.manage" | "clubs.review" | "leads.manage"
   | "races.edit" | "results.import" | "results.publish" | "quality.review" | "ranking.publish"
-  | "sources.policy" | "team.manage";
+  | "marks.review" | "sources.policy" | "team.manage";
 
-const DATA: Action[] = ["races.edit", "results.import", "results.publish", "quality.review", "ranking.publish"];
-const PEOPLE: Action[] = ["claims.review", "runners.manage", "lgpd.manage", "clubs.review", "leads.manage"];
+const DATA: Action[] = ["races.edit", "results.import", "results.publish", "quality.review", "ranking.publish", "marks.review"];
+const PEOPLE: Action[] = ["claims.review", "runners.manage", "lgpd.manage", "clubs.review", "leads.manage", "marks.review"];
 
 const MATRIX: Record<StaffRole, ReadonlySet<Action>> = {
   owner: new Set<Action>([...DATA, ...PEOPLE, "sources.policy", "team.manage"]),

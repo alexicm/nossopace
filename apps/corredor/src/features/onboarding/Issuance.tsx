@@ -112,10 +112,10 @@ export function Issuance({ id }: { id: IssuedIdentity }) {
         <h1 data-issued-title className="t-display mt-12">pronto! sua carteirinha chegou.</h1>
         {id.founderNumber && <p className="mt-4 font-serif text-lg text-white/75">Você é o fundador nº {id.founderNumber.toLocaleString("pt-BR")}: está entre os 10 mil primeiros.</p>}
         <div data-actions className="mt-10 grid gap-3 sm:grid-cols-2">
-          <Link href="/minha-conta/identidade" className="flex h-14 items-center justify-between bg-white px-5 font-black text-black">Ver minha carteirinha <span className="size-2 bg-acid" /></Link>
+          <Link href="/minha-conta/resultados" className="flex h-14 items-center justify-between bg-white px-5 font-black text-black">Colocar minhas marcas <span className="size-2 bg-acid" /></Link>
           <a href="/api/identity/card?format=png" className="flex h-14 items-center justify-between border border-white/40 px-5 font-bold">Salvar no celular <span aria-hidden>↓</span></a>
           <button onClick={share} className="flex h-14 items-center justify-between border border-white/40 px-5 text-left font-bold">Mostrar para os amigos <span aria-hidden>↗</span></button>
-          <Link href="/minha-conta" className="flex h-14 items-center justify-between border border-white/40 px-5 font-bold">Ir para minha área <span aria-hidden>→</span></Link>
+          <Link href="/minha-conta/identidade" className="flex h-14 items-center justify-between border border-white/40 px-5 font-bold">Ver minha carteirinha <span aria-hidden>→</span></Link>
         </div>
         <p aria-live="polite" className="mt-4 text-sm text-acid">{shareMsg}</p>
         <p className="mt-6 text-xs text-white/60">A imagem para postar não mostra CPF, data de nascimento nem e-mail.</p>

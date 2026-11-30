@@ -6,9 +6,9 @@ import { Tag } from "@/components/ui/Tag";
 
 const STEPS = [
   { n: "01", t: "faça seu cadastro.", d: "Seu e-mail, seu nome e a cidade onde você corre. Leva 3 minutos e é grátis.", s: "já funciona" },
-  { n: "02", t: "receba sua carteirinha.", d: "Com seu nome, sua foto, um número só seu e um código para qualquer pessoa conferir.", s: "já funciona" },
-  { n: "03", t: "junte suas corridas.", d: "Ache seus resultados, mostre que são seus e ganhe medalhas no perfil. Guarde também seus certificados.", s: "já funciona" },
-  { n: "04", t: "veja seu lugar no ranking.", d: "Seu tempo ao lado de quem corre na sua cidade, no seu estado e no Brasil.", s: "ranking agora · calendário em breve" },
+  { n: "02", t: "coloque suas marcas.", d: "Procure seu nome nos resultados. Não achou a prova? Cadastre a prova e o seu tempo.", s: "já funciona" },
+  { n: "03", t: "a equipe confere.", d: "Olhamos o comprovante e a marca entra no seu perfil, com medalhas e recordes.", s: "já funciona" },
+  { n: "04", t: "veja seu lugar no ranking.", d: "Na sua cidade, no seu estado e no Brasil. E de brinde, sua carteirinha de corredor.", s: "já funciona" },
 ];
 
 /** 09 · Como funciona. Desktop: sequência sticky (cada etapa com sua timeline). Mobile: fluxo vertical. */

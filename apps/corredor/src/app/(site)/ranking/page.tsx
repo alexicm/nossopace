@@ -313,10 +313,10 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
       {/* 9 · É você? */}
       <section className="grain bg-sun py-14">
         <div className="grid-ed items-center gap-y-6">
-          <p className="t-h1 col-span-full lg:col-span-7">achou seu nome? guarde esse tempo na sua carteirinha.</p>
+          <p className="t-h1 col-span-full lg:col-span-7">coloque suas marcas no ranking.</p>
           <div className="col-span-full lg:col-span-4 lg:col-start-9">
-            <p className="font-serif text-lg">Você informa o número de peito, nossa equipe confere e o tempo entra no seu perfil, com medalhas e recordes.</p>
-            <div className="mt-4 flex flex-wrap gap-3"><Link href="/cadastro" className="inline-flex h-14 items-center bg-black px-6 font-black text-white">quero minha carteirinha</Link><Link href="/minha-conta/resultados" className="inline-flex h-14 items-center border-2 border-black px-6 font-black">já tenho conta</Link></div>
+            <p className="font-serif text-lg">Achou seu nome? Toque em “é meu”. Não achou a prova? Cadastre a prova e o seu tempo. Nossa equipe confere e a marca entra no ranking.</p>
+            <div className="mt-4 flex flex-wrap gap-3"><Link href="/cadastro" className="inline-flex h-14 items-center bg-black px-6 font-black text-white">colocar minhas marcas</Link><Link href="/minha-conta/resultados" className="inline-flex h-14 items-center border-2 border-black px-6 font-black">já tenho conta</Link></div>
           </div>
         </div>
       </section>

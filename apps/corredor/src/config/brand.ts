@@ -12,7 +12,7 @@ export const BRAND = {
   motto: ["o pace é seu.", "o movimento é nosso."],
   purpose: "Transformar o futuro da corrida brasileira.",
   hashtag: "#OMovimentoÉNosso",
-  cta: "Quero minha carteirinha.",
+  cta: "Colocar minhas marcas.",
   credentialName: "meu pace id",
   credentialDisclaimer: "Carteirinha de corredor. Não substitui RG nem CPF.",
   domain: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3800",

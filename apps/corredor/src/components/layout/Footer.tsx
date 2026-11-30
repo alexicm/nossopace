@@ -8,7 +8,7 @@ export function Footer() {
       <div className="grid-ed gap-y-10 py-16">
         <div className="col-span-4 md:col-span-4">
           <Logo tone="light" className="text-[30px]" />
-          <p className="t-lead mt-6 max-w-sm text-white/70">A carteirinha digital de quem corre no Brasil. Grátis. O pace é seu. O movimento é nosso.</p>
+          <p className="t-lead mt-6 max-w-sm text-white/70">O ranking da corrida de rua do Brasil. Grátis. O pace é seu. O movimento é nosso.</p>
         </div>
         <nav className="col-span-2 md:col-span-2 md:col-start-7 lg:col-start-8" aria-label="Plataforma">
           <p className="t-label text-white/60">plataforma</p>

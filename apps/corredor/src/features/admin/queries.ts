@@ -9,8 +9,9 @@ export async function queueCounts() {
       (select count(*)::int from privacy_requests where status in ('OPEN','IN_REVIEW')) lgpd,
       (select count(*)::int from running_clubs where status = 'EM_ANALISE') assessorias,
       (select count(*)::int from sponsor_leads where status = 'NEW') empresas,
+      (select count(*)::int from reported_marks where status = 'EM_CONFERENCIA') marcas,
       (select count(*)::int from quality_issues where status = 'OPEN') + (select count(*)::int from result_conflicts where status = 'OPEN') qualidade`);
-  return r as { pedidos: number; lgpd: number; assessorias: number; empresas: number; qualidade: number };
+  return r as { pedidos: number; lgpd: number; assessorias: number; empresas: number; qualidade: number; marcas: number };
 }
 
 /** Números do negócio para a Visão geral. */

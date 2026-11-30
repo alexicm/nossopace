@@ -128,10 +128,10 @@ export function Hero() {
               ))}
             </h1>
             <p data-intro-copy className="mt-8 inline-block bg-black px-3 py-2 text-[clamp(1.05rem,1.6vw,1.35rem)] font-bold leading-snug text-white">
-              A carteirinha digital de quem corre no Brasil. <span className="text-acid">Grátis.</span>
+              Coloque suas melhores marcas no ranking do Brasil. <span className="text-acid">Grátis.</span>
             </p>
             <div data-intro-copy className="mt-5">
-              <Magnetic><ButtonLink href="/cadastro" variant="white" data-cta="hero-primary">Quero minha carteirinha</ButtonLink></Magnetic>
+              <Magnetic><ButtonLink href="/cadastro" variant="white" data-cta="hero-primary">Colocar minhas marcas</ButtonLink></Magnetic>
             </div>
           </div>
         </div>
@@ -166,7 +166,7 @@ export function Hero() {
       </div>
 
       {/* Texto completo para leitores de tela (no desktop ele aparece só na rolagem) */}
-      <p className="sr-only">Nosso Pace é a carteirinha digital de quem corre no Brasil. É grátis. Uma carteirinha para cada corredor, seus tempos guardados e seu lugar no ranking do Brasil. Lançamento nacional em janeiro de 2027.</p>
+      <p className="sr-only">Nosso Pace é o ranking da corrida de rua do Brasil. É grátis. Coloque suas melhores marcas e veja seu lugar na sua cidade, no seu estado e no Brasil. Lançamento nacional em janeiro de 2027.</p>
 
       {/* Mobile/tablet: o resto da mensagem como bloco próprio */}
       <div className="lg:hidden">
@@ -182,12 +182,12 @@ function RestMessage() {
   return (
     <div aria-hidden>
       <div className="flex flex-col items-start gap-2">
-        <span data-strip><Strip rotate={-2} tone="white" className="text-[clamp(1.3rem,2.2vw,2rem)]">uma carteirinha para cada corredor.</Strip></span>
-        <span data-strip className="pl-6"><Strip rotate={1.5} tone="white" className="text-[clamp(1.3rem,2.2vw,2rem)]">seus tempos guardados.</Strip></span>
-        <span data-strip className="pl-2"><Strip rotate={-1} tone="white" className="text-[clamp(1.3rem,2.2vw,2rem)]">seu lugar no ranking do brasil.</Strip></span>
+        <span data-strip><Strip rotate={-2} tone="white" className="text-[clamp(1.3rem,2.2vw,2rem)]">suas melhores marcas.</Strip></span>
+        <span data-strip className="pl-6"><Strip rotate={1.5} tone="white" className="text-[clamp(1.3rem,2.2vw,2rem)]">seu lugar no ranking.</Strip></span>
+        <span data-strip className="pl-2"><Strip rotate={-1} tone="white" className="text-[clamp(1.3rem,2.2vw,2rem)]">na sua cidade e no brasil.</Strip></span>
       </div>
       <div data-rest-copy className="mt-8 max-w-lg">
-        <p className="font-serif text-xl leading-snug text-white">Grátis. Com seu nome, sua cidade e um número só seu. Suas corridas, seus tempos e suas medalhas num lugar só.</p>
+        <p className="font-serif text-xl leading-snug text-white">Grátis. Procure seu nome nos resultados ou cadastre a prova e o seu tempo. A gente confere e você vê onde está na sua cidade, no seu estado e no Brasil.</p>
         <p className="mt-4 font-mono text-xs uppercase tracking-wider text-white/80">nosso pace · lançamento nacional em janeiro de 2027</p>
       </div>
     </div>

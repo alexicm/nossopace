@@ -19,6 +19,7 @@ export default async function AdminHome() {
   const fundPct = Math.min(100, Math.round(((k.fundadores ?? 0) / cap) * 1000) / 10);
 
   const todo = [
+    { n: q.marcas, label: "marcas informadas para conferir", href: "/admin/corridas/marcas" },
     { n: q.pedidos, label: "pedidos “é meu” para conferir", href: "/admin/pedidos" },
     { n: q.lgpd, label: "pedidos de dados pessoais (LGPD) · prazo de 15 dias", href: "/admin/lgpd" },
     { n: q.assessorias, label: "assessorias esperando aprovação", href: "/admin/assessorias" },

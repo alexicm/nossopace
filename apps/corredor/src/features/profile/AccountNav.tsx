@@ -8,7 +8,7 @@ import { CalendarDays, FolderOpen, House, IdCard, Lock, Medal, Search, type Luci
 const ITEMS: Array<{ href: string; label: string; icon: LucideIcon; soon?: boolean }> = [
   { href: "/minha-conta", label: "Início", icon: House },
   { href: "/minha-conta/identidade", label: "Minha carteirinha", icon: IdCard },
-  { href: "/minha-conta/resultados", label: "Achar minhas corridas", icon: Search },
+  { href: "/minha-conta/resultados", label: "Colocar minhas marcas", icon: Search },
   { href: "/minha-conta/conquistas", label: "Minhas medalhas", icon: Medal },
   { href: "/minha-conta/arquivos", label: "Meus documentos", icon: FolderOpen },
   { href: "/minha-conta/perfil", label: "Meus dados", icon: Lock },

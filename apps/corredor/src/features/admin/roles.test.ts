@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { can, ROLES, type Action } from "./roles";
 
-const ALL: Action[] = ["claims.review", "runners.manage", "lgpd.manage", "clubs.review", "leads.manage", "races.edit", "results.import", "results.publish", "quality.review", "ranking.publish", "sources.policy", "team.manage"];
+const ALL: Action[] = ["claims.review", "runners.manage", "lgpd.manage", "clubs.review", "leads.manage", "races.edit", "results.import", "results.publish", "quality.review", "ranking.publish", "marks.review", "sources.policy", "team.manage"];
 
 describe("papéis do painel", () => {
   it("dono pode tudo", () => ALL.forEach((a) => expect(can("owner", a)).toBe(true)));

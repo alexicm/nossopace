@@ -7,9 +7,9 @@ export function PreLaunch({ title = "o cadastro abre em breve." }: { title?: str
     <section className="grain flex min-h-[100svh] items-center bg-black text-white">
       <div className="grid-ed w-full pt-[var(--header-h)]">
         <div className="col-span-full lg:col-span-8">
-          <p className="t-label mb-6 text-acid">sua carteirinha de corredor · grátis</p>
+          <p className="t-label mb-6 text-acid">o ranking da corrida de rua do brasil · grátis</p>
           <h1 className="t-display">{title}</h1>
-          <p className="t-lead mt-6 max-w-xl text-white/80">As carteirinhas começam a ser entregues em {BRAND.launch}. Enquanto isso, veja como vai ficar a sua: abra um perfil de exemplo, com dados inventados.</p>
+          <p className="t-lead mt-6 max-w-xl text-white/80">Em {BRAND.launch} você coloca suas melhores marcas no ranking do Brasil. Enquanto isso, veja como vai ficar: abra um perfil de exemplo, com dados inventados.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {/* <a> (não Link): sem prefetch, a rota cria um perfil simulado por visitante. */}
             <a href="/demo" data-cta="demo-profile" className="inline-flex h-14 items-center gap-3 bg-acid px-6 font-bold text-black">Ver um perfil de exemplo <span aria-hidden>→</span></a>

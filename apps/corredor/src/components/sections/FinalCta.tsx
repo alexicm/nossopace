@@ -24,7 +24,7 @@ export function FinalCta() {
       <RaceLine variant="finish" className="h-[160px]" start="top 90%" end="center 50%" />
       <div className="grid-ed mt-10 gap-y-8">
         <TextReveal as="h2" className="t-mega col-span-full"><span id="final-title">o pace é seu. o movimento é nosso.</span></TextReveal>
-        <p className="t-lead col-span-full text-white/75 lg:col-span-6">Começando agora ou com milhares de quilômetros nas pernas: tem lugar para você. Faça sua carteirinha. É grátis. #OMovimentoÉNosso</p>
+        <p className="t-lead col-span-full text-white/75 lg:col-span-6">Começando agora ou com milhares de quilômetros nas pernas: tem lugar para você no ranking. Coloque suas marcas. É grátis. #OMovimentoÉNosso</p>
         <div className="col-span-full lg:col-span-5 lg:col-start-8 lg:self-end lg:justify-self-end">
           <a href="/cadastro" onClick={go} className="group flex h-20 items-center justify-between gap-8 bg-white px-8 text-lg font-black text-black">
             Crie sua identidade.
