@@ -109,7 +109,7 @@ export const ACTION_LABEL: Record<string, string> = {
   "club.alias_unlink": "desligou nome de equipe", "lead.update": "atualizou empresa", "edition.create": "criou corrida", "edition.update": "editou corrida",
   "edition.distance_add": "adicionou distância", "edition.publish": "publicou corrida no ranking", "edition.unpublish": "tirou corrida do ranking", "guide.update": "editou o guia",
   "source.policy": "mudou política de fonte", "import.run": "importou resultados", "quality.conflict": "decidiu conflito", "quality.issues": "marcou problemas de qualidade",
-  "ranking.recalc": "recalculou o ranking", "ranking.publish": "publicou foto do ranking", "staff.upsert": "mudou a equipe", "staff.deactivate": "desativou pessoa da equipe",
+  "ranking.recalc": "recalculou o ranking", "ranking.publish": "publicou foto do ranking", "staff.upsert": "mudou a equipe", "featured.create": "cadastrou prova em destaque", "featured.update": "editou prova em destaque", "featured.publicada": "publicou prova em destaque", "featured.rascunho": "tirou prova do ar", "featured.arquivada": "arquivou prova em destaque", "featured.ai_read": "leu provas com IA", "mark.approve": "aprovou marca informada", "mark.reject": "recusou marca informada", "staff.deactivate": "desativou pessoa da equipe",
 };
 
 export async function listActivity(f: { who?: string; what?: string; from?: string; page?: number }) {

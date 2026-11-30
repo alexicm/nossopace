@@ -202,6 +202,20 @@ async function seedPanel(d: Db) {
         [company, `${pick(F)} ${pick(S)}`, `contato-${i}@simulacao.invalid`, size, track === "parceria" ? ["patrocinio", "beneficios"] : ["apoio_atletas"], "Mensagem simulada para demonstração.", status, track]);
     }
 
+    // Provas em destaque simuladas (ano e mês, com alcances diferentes).
+    const y = new Date().getFullYear() + (new Date().getMonth() >= 10 ? 1 : 0);
+    const feats: [string, string, number | null, string, string | null, string | null, string | null, string[]][] = [
+      ["Simulação · Circuito Nacional de 10 km", "ANO", null, "NACIONAL", null, null, null, ["5K", "10K"]],
+      ["Simulação · Maratona do Nordeste", "ANO", null, "REGIONAL", "Nordeste", null, null, ["21K", "42K"]],
+      ["Simulação · Meia do Pará", "MES", 3, "ESTADUAL", null, "PA", null, ["10K", "21K"]],
+      ["Simulação · Corrida da Orla de Santos", "MES", 5, "MUNICIPAL", null, "SP", "Santos", ["5K", "10K"]],
+      ["Simulação · Noturna de Goiânia", "MES", 8, "MUNICIPAL", null, "GO", "Goiânia", ["5K", "10K", "21K"]],
+    ];
+    for (const [title, hl, month, scope, region, uf, city, dists] of feats) {
+      await tx.query(`insert into featured_races (title, highlight, year, month, scope, region, uf, city, distances, status, source, created_by, description) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,'PUBLICADA','manual','equipe@simulacao.invalid','Prova simulada para demonstração do painel.')`,
+        [title, hl, y, month, scope, region, uf, city, dists]);
+    }
+
     // Buscas e visitas ao ranking (só contagem).
     await tx.query(`insert into analytics_events (name, props, created_at)
       select case when g % 3 = 0 then 'ranking_search' else 'ranking_viewed' end, '{"simulacao":true}'::jsonb, now() - ((g % 30) || ' days')::interval - ((g * 37 % 1440) || ' minutes')::interval

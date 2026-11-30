@@ -12,6 +12,8 @@ if (process.argv.includes("--purge")) {
   await db.query(`delete from sponsor_leads where email like '%@exemplo.test'`);
   await db.query(`delete from audit_logs where actor_id like '%@exemplo.test'`);
   await db.query(`delete from staff_members where email like '%@exemplo.test'`);
+  await db.query(`delete from featured_races where created_by like '%@exemplo.test'`);
+  await db.query(`delete from race_intakes where created_by like '%@exemplo.test'`);
   if (ids.length) {
     await db.query(`delete from athlete_documents where athlete_id = any($1::uuid[])`, [ids]);
     await db.query(`delete from document_folders where athlete_id = any($1::uuid[])`, [ids]);
