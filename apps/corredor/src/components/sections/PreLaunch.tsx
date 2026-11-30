@@ -9,10 +9,11 @@ export function PreLaunch({ title = "o cadastro abre em breve." }: { title?: str
         <div className="col-span-full lg:col-span-8">
           <p className="t-label mb-6 text-acid">meu pace id · pré-lançamento</p>
           <h1 className="t-display">{title}</h1>
-          <p className="t-lead mt-6 max-w-xl text-white/80">O Pace ID nasce com o lançamento nacional em {BRAND.launch}. Até lá, explore o Nosso Ranking e o guia das melhores corridas do Brasil.</p>
+          <p className="t-lead mt-6 max-w-xl text-white/80">O Pace ID nasce com o lançamento nacional em {BRAND.launch}. Até lá, veja como fica a sua área pessoal num perfil de demonstração, com dados simulados.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/ranking" className="inline-flex h-14 items-center bg-white px-6 font-bold text-black">Ver o Nosso Ranking</Link>
-            <Link href="/eventos" className="inline-flex h-14 items-center border border-white px-6 font-bold">Guia das corridas 2026</Link>
+            {/* <a> (não Link): sem prefetch, a rota cria um perfil simulado por visitante. */}
+            <a href="/demo" data-cta="demo-profile" className="inline-flex h-14 items-center gap-3 bg-acid px-6 font-bold text-black">Ver perfil de demonstração <span aria-hidden>→</span></a>
+            <Link href="/ranking" className="inline-flex h-14 items-center border border-white px-6 font-bold">Ver o Nosso Ranking</Link>
           </div>
           <p className="mt-10 font-mono text-xs uppercase text-white/70">{BRAND.tagline} {BRAND.hashtag}</p>
         </div>

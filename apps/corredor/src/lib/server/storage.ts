@@ -7,7 +7,7 @@ import { dirname, resolve } from "node:path";
  * Armazenamento PRIVADO de arquivos. Local: data/uploads-corredor (fora de /public).
  * Produção: Supabase Storage (buckets privados + URLs assinadas). Nada é servido sem checar o dono.
  */
-const ROOT = resolve(process.cwd(), "../../data/uploads-corredor");
+const ROOT = process.env.VERCEL ? "/tmp/uploads-corredor" : resolve(process.cwd(), "../../data/uploads-corredor");
 
 const SIGNATURES: Array<{ mime: string; ext: string; test: (b: Buffer) => boolean }> = [
   { mime: "image/jpeg", ext: "jpg", test: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff },

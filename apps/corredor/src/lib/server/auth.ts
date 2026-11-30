@@ -1,5 +1,6 @@
 import "server-only";
 import { SIGNUP_OPEN } from "./launch";
+import { DEMO_COOKIE, ensureDemoProfile, parseDemoToken } from "./demo";
 import { cookies } from "next/headers";
 import { db } from "./db";
 import { hmac, otpCode, randomToken, safeEqual } from "./crypto";
@@ -84,8 +85,16 @@ async function createSession(profileId: string) {
 }
 
 export async function currentProfile(): Promise<Profile | null> {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!token) return null;
+  const jar = await cookies();
+  const token = jar.get(SESSION_COOKIE)?.value;
+  if (!token) {
+    // Perfil de demonstração (dados simulados, cookie assinado).
+    const demoId = parseDemoToken(jar.get(DEMO_COOKIE)?.value);
+    if (!demoId) return null;
+    await ensureDemoProfile(demoId);
+    const [dp] = await (await db()).query<Profile>(`select * from profiles where id = $1`, [demoId]);
+    return dp ?? null;
+  }
   const d = await db();
   const [p] = await d.query<Profile>(
     `select p.* from auth_sessions s join profiles p on p.id = s.profile_id
@@ -98,6 +107,7 @@ export async function signOut() {
   const token = jar.get(SESSION_COOKIE)?.value;
   if (token) await (await db()).query(`update auth_sessions set revoked_at = now() where token_hmac = $1`, [hmac(token)]);
   jar.delete(SESSION_COOKIE);
+  jar.delete(DEMO_COOKIE);
 }
 
 export async function isAdmin(p: Profile | null): Promise<boolean> {

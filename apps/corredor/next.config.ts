@@ -12,7 +12,7 @@ const config: NextConfig = {
   transpilePackages: ["@trb/shared", "@trb/database", "@trb/ranking-engine"],
   serverExternalPackages: ["@electric-sql/pglite", "postgres"],
   // Migrations entram no bundle das funções (vitrine na Vercel aplica as migrations no PGlite em /tmp).
-  outputFileTracingIncludes: { "/**": ["../../supabase/migrations/**"] },
+  outputFileTracingIncludes: { "/**": ["../../supabase/migrations/**", "./assets/demo/**"] },
   outputFileTracingRoot: resolve(import.meta.dirname, "../.."),
   turbopack: { root: resolve(import.meta.dirname, "../..") },
   images: { formats: ["image/avif", "image/webp"] },
