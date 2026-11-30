@@ -59,7 +59,7 @@ export const loadRows = cache(async (): Promise<Row[]> => {
            r.finish_status, r.ranking_eligible, r.ineligibility_reasons, r.course_verification_status, ed.id edition_id, ev.name event, ev.slug,
            ed.year, ed.event_date::text event_date, ed.city ed_city, ed.state ed_state, r.overall_rank, r.gender_rank, ed.timing_company
       from race_results r join race_distances d on d.id = r.distance_id join race_editions ed on ed.id = r.edition_id join race_events ev on ev.id = ed.event_id
-     where ${PREVIEW ? "true" : "ed.published"}`);
+     where ${PREVIEW ? "true" : "ed.published"} and r.natural_key not like 'demo-%'`); // provas simuladas (perfil de demonstração) nunca entram
   return rows.map((r) => {
     const times = { official: n(r.official_time_ms), gross: n(r.gross_time_ms), net: n(r.net_time_ms), reported: n(r.reported_time_ms) };
     const basis = times.official ? "official" : times.gross ? "gross" : times.net ? "net" : times.reported ? "reported" : null;
