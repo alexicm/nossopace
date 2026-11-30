@@ -7,15 +7,15 @@ export type NavCounts = Partial<Record<"pedidos" | "lgpd" | "assessorias" | "emp
 
 const ITEMS: Array<{ href: string; label: string; icon: LucideIcon; count?: keyof NavCounts; soon?: boolean }> = [
   { href: "/admin", label: "Visão geral", icon: LayoutDashboard },
-  { href: "/admin/corredores", label: "Corredores", icon: Users, soon: true },
-  { href: "/admin/pedidos", label: "Pedidos “é meu”", icon: BadgeCheck, count: "pedidos", soon: true },
-  { href: "/admin/lgpd", label: "Pedidos de dados (LGPD)", icon: ShieldCheck, count: "lgpd", soon: true },
-  { href: "/admin/assessorias", label: "Assessorias", icon: Flag, count: "assessorias", soon: true },
-  { href: "/admin/empresas", label: "Empresas", icon: Building2, count: "empresas", soon: true },
-  { href: "/admin/corridas", label: "Corridas e resultados", icon: CalendarDays, soon: true },
-  { href: "/admin/qualidade", label: "Ranking e qualidade", icon: TriangleAlert, count: "qualidade", soon: true },
-  { href: "/admin/equipe", label: "Equipe", icon: UserCog, soon: true },
-  { href: "/admin/atividades", label: "Atividades", icon: Activity, soon: true },
+  { href: "/admin/corredores", label: "Corredores", icon: Users },
+  { href: "/admin/pedidos", label: "Pedidos “é meu”", icon: BadgeCheck, count: "pedidos" },
+  { href: "/admin/lgpd", label: "Pedidos de dados (LGPD)", icon: ShieldCheck, count: "lgpd" },
+  { href: "/admin/assessorias", label: "Assessorias", icon: Flag, count: "assessorias" },
+  { href: "/admin/empresas", label: "Empresas", icon: Building2, count: "empresas" },
+  { href: "/admin/corridas", label: "Corridas e resultados", icon: CalendarDays },
+  { href: "/admin/qualidade", label: "Ranking e qualidade", icon: TriangleAlert, count: "qualidade" },
+  { href: "/admin/equipe", label: "Equipe", icon: UserCog },
+  { href: "/admin/atividades", label: "Atividades", icon: Activity },
 ];
 
 export function AdminNav({ counts, ready }: { counts: NavCounts; ready: string[] }) {

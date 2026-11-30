@@ -6,6 +6,11 @@
 - Nomes de produto e campanhas SEMPRE de `PRODUCTS` e `CAMPAIGNS` em `src/config/brand.ts` (Meu Pace ID, Nosso Ranking, Nosso Circuito, Minha História, Meu Corre, Minhas Marcas, Meu Percurso, Nossos Talentos, Nosso Apoio, Brasil em Números…).
 - A campanha vende pertencimento, não velocidade: o possessivo (seu/nosso) é a assinatura.
 
+## Painel de gestão (/admin, 30/11/2026)
+- Módulos: visão geral, corredores, pedidos "é meu", LGPD, assessorias, empresas, corridas (importar CSV/XLSX, publicar), ranking e qualidade, equipe, atividades.
+- Toda ação nova: `requireCan(acao)` + `audit(...)`; botões desabilitados com `can(role, acao)`; papel `demo` só lê. Nova ação = acrescentar em `Action` e na matriz de `roles.ts` (+ teste em roles.test.ts).
+- Dados simulados do painel: `seedPanel` em `lib/server/simulation.ts` (e-mails @simulacao.invalid). Testes usam `admin.fixture*@exemplo.test` (ADMIN_EMAILS do .env.local).
+
 ## Regras permanentes
 - Português, textos curtos. Marca SEMPRE via `src/config/brand.ts` (nome ainda não definitivo).
 - Nada falso: sem números, parceiros, patrocínios, resultados ou datas inventados. Demonstrações têm rótulo "ilustrativo". Futuro usa `<Soon/>` e `FEATURES`.

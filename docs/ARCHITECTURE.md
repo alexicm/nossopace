@@ -10,7 +10,7 @@
 | A5 | Bronze → Silver → Gold | Silver é reconstruído a partir do Bronze (`reprocessJob`); Gold (rankings) a partir do Silver. |
 | A6 | Política de coleta por fonte no banco (`data_sources.collection_policy`) | Bloqueio aplicado no cliente HTTP, antes de qualquer requisição. |
 | A7 | `reported_time_ms` separado de bruto/líquido/oficial | Fontes que publicam só “Tempo” não dizem a base; não inventamos. |
-| A8 | Admin (Running Data OS) dentro de `apps/web` em `/os` | Evita um segundo app agora; RLS e papéis já separam o acesso. |
+| A8 | ~~Admin em `apps/web/os`~~ → **revisado em 30/11/2026**: painel de gestão em `apps/corredor` `/admin` | Mesmo login por código e mesmo banco do produto; `/os` de apps/web fica só como leitura técnica local. Papéis em `staff_members` (por e-mail) espelhando `admin_permissions`. |
 | A9 | UI com Tailwind + componentes próprios (sem shadcn por enquanto) | Velocidade da Fase 1; shadcn/TanStack Table entram com o Data Explorer. |
 
 ## Fluxo do pipeline

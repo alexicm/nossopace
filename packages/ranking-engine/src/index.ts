@@ -184,3 +184,5 @@ export const DEFAULT_RULES: RankingRule[] = (["5K", "10K", "HALF_MARATHON", "MAR
       "Desempate: tempo, data da prova, id do resultado.",
   })),
 );
+
+export { buildRankings, type SnapshotDb } from "./snapshots";
