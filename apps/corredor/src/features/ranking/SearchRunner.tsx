@@ -34,6 +34,8 @@ export function RankingSearch({ defaultValue, total, events }: { defaultValue: s
           if (!query) return; // vazio: comportamento normal
           e.preventDefault();
           router.prefetch(`/ranking?q=${encodeURIComponent(query)}`);
+          // conta a busca (sem o texto pesquisado)
+          void fetch("/api/analytics", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "ranking_search", props: { len: query.length } }) }).catch(() => {});
           setRunning(query);
         }}
       >

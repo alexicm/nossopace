@@ -14,6 +14,7 @@ export function PreLaunch({ title = "o cadastro abre em breve." }: { title?: str
             {/* <a> (não Link): sem prefetch, a rota cria um perfil simulado por visitante. */}
             <a href="/demo" data-cta="demo-profile" className="inline-flex h-14 items-center gap-3 bg-acid px-6 font-bold text-black">Ver um perfil de exemplo <span aria-hidden>→</span></a>
             <Link href="/ranking" className="inline-flex h-14 items-center border border-white px-6 font-bold">Ver o ranking</Link>
+            <a href="/admin/demo" className="inline-flex h-14 items-center border border-white/50 px-6 font-bold text-white/90">Ver o painel de gestão (exemplo)</a>
           </div>
           <p className="mt-10 font-mono text-xs uppercase text-white/70">{BRAND.tagline} {BRAND.hashtag}</p>
         </div>

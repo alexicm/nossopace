@@ -70,13 +70,12 @@ test("reivindicar resultado → admin aprova → perfil validado com carimbos e 
   const ctx = await browser.newContext();
   const admin = await ctx.newPage();
   await login(admin, "admin.fixture@exemplo.test"); // o /admin só exige estar na allowlist (ADMIN_EMAILS)
-  await admin.goto("/admin");
-  await expect(admin.getByText(/reivindicações de resultados/)).toBeVisible();
-  const claimsSection = admin.locator("section").filter({ hasText: "reivindicações de resultados" });
-  const rows = claimsSection.locator("tbody tr").filter({ hasText: "Fixture Reivindicacao Teste" });
+  await admin.goto("/admin/pedidos");
+  await expect(admin.getByRole("heading", { name: /pedidos “é meu”/ })).toBeVisible();
+  const rows = admin.locator("[data-claim]").filter({ hasText: "Fixture Reivindicacao Teste" });
   while ((await rows.count()) > 0) {
     const n = await rows.count();
-    await rows.first().getByPlaceholder("motivo").fill("FIXTURE teste automatizado");
+    await rows.first().getByPlaceholder(/motivo ou recado/).fill("FIXTURE teste automatizado");
     await rows.first().getByRole("button", { name: "aprovar" }).click();
     await expect(rows).toHaveCount(n - 1);
   }

@@ -1,72 +1,92 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { currentProfile, isAdmin } from "@/lib/server/auth";
-import { db } from "@/lib/server/db";
-import { pendingClaims } from "@/features/results/service";
-import { reviewClaimAction } from "@/features/results/actions";
+import { LayoutDashboard } from "lucide-react";
+import { requireStaff } from "@/features/admin/access";
+import { audit } from "@/features/admin/audit";
+import { overview, queueCounts } from "@/features/admin/queries";
+import { BarList, DailyBars, Panel, StatCard, UfHeatMap } from "@/features/admin/ui";
+import { PageTitle } from "@/features/admin/ui";
 
-export const metadata: Metadata = { title: "Admin", robots: { index: false } };
-export const dynamic = "force-dynamic";
+export const metadata = { title: "Visão geral" };
 
-/** Painel administrativo inicial: clareza operacional, sem animação. Acesso por ADMIN_EMAILS (RBAC simples). */
-export default async function Admin() {
-  const p = await currentProfile();
-  if (!(await isAdmin(p))) notFound();
-  const d = await db();
-  await d.query(`insert into audit_logs (actor_type, actor_id, action, entity_type) values ('user',$1,'admin.view','admin')`, [p!.id]);
-  const [k] = await d.query<Record<string, number>>(`select
-      (select count(*)::int from profiles) accounts,
-      (select count(*)::int from profiles where status='ONBOARDING') onboarding,
-      (select count(*)::int from athlete_identities) identities,
-      (select issued from founder_counter) founders,
-      (select count(*)::int from sponsor_leads) leads,
-      (select count(*)::int from privacy_requests where status='OPEN') privacy_open`);
-  const funnel = await d.query<{ name: string; n: number }>(`select name, count(*)::int n from analytics_events where created_at > now() - interval '30 days' group by name order by n desc`);
-  const steps = await d.query<{ step: string; n: number }>(`select props->>'step' step, count(*)::int n from analytics_events where name='registration_step_completed' group by 1 order by 1`);
-  const byUf = await d.query<{ uf: string; n: number }>(`select uf, count(*)::int n from athlete_locations group by uf having count(*) >= 1 order by n desc`);
-  const leads = await d.query<Record<string, unknown>>(`select company, contact_name, company_size, interest, status, created_at::text created_at from sponsor_leads order by created_at desc limit 50`);
-  const recent = await d.query<Record<string, unknown>>(`select a.display_name, i.registration_number, i.founder_number, l.uf, i.issued_at::text issued_at from athlete_identities i join athletes a on a.id=i.athlete_id left join athlete_locations l on l.athlete_id=a.id order by i.issued_at desc limit 30`);
-  const claims = await pendingClaims();
-  const box = "border border-black/15 p-4";
+/** Visão geral: números do negócio + o que precisa de atenção agora. */
+export default async function AdminHome() {
+  const staff = await requireStaff();
+  if (!staff.demo) await audit(staff, "admin.view", { type: "admin" });
+  const [o, q] = await Promise.all([overview(), queueCounts()]);
+  const k = o.k;
+  const cap = k.fundadores_cap || 10000;
+  const fundPct = Math.min(100, Math.round(((k.fundadores ?? 0) / cap) * 1000) / 10);
+
+  const todo = [
+    { n: q.pedidos, label: "pedidos “é meu” para conferir", href: "/admin/pedidos" },
+    { n: q.lgpd, label: "pedidos de dados pessoais (LGPD) · prazo de 15 dias", href: "/admin/lgpd" },
+    { n: q.assessorias, label: "assessorias esperando aprovação", href: "/admin/assessorias" },
+    { n: q.empresas, label: "empresas novas para contatar", href: "/admin/empresas" },
+    { n: q.qualidade, label: "problemas de qualidade nos dados", href: "/admin/qualidade" },
+  ];
+
   return (
-    <main className="mx-auto max-w-6xl space-y-10 p-6 font-sans text-sm">
-      <div className="flex items-baseline justify-between"><h1 className="text-2xl font-black">admin</h1><Link href="/" className="underline">site</Link></div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-6">
-        {Object.entries(k!).map(([key, v]) => <div key={key} className={box}><p className="text-mute">{key}</p><p className="t-num text-2xl font-bold">{v}</p></div>)}
+    <>
+      <PageTitle icon={LayoutDashboard} title="visão geral." lead={`Números do Nosso Pace hoje, ${new Date().toLocaleDateString("pt-BR", { dateStyle: "long" })}.`} />
+
+      <section aria-label="Números principais" className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <StatCard label="cadastros hoje" value={k.hoje ?? 0} hint={`${(k.semana ?? 0).toLocaleString("pt-BR")} em 7 dias · ${(k.mes ?? 0).toLocaleString("pt-BR")} em 30`} tone="dark" />
+        <StatCard label="carteirinhas" value={k.carteirinhas ?? 0} hint={`${(k.ativas ?? 0).toLocaleString("pt-BR")} ativas`} />
+        <StatCard label="fundadores" value={`${(k.fundadores ?? 0).toLocaleString("pt-BR")}`} hint={`${fundPct.toLocaleString("pt-BR")}% dos ${cap.toLocaleString("pt-BR")}`} tone="ok" />
+        <StatCard label="corridas conferidas" value={k.corridas_conferidas ?? 0} hint={`${(k.resultados ?? 0).toLocaleString("pt-BR")} resultados na base`} />
+        <StatCard label="assessorias" value={k.assessorias ?? 0} hint={`${k.assessorias_ok ?? 0} aprovadas · ${k.assessorias_cnpj ?? 0} com CNPJ`} href="/admin/assessorias" />
+        <StatCard label="empresas" value={k.empresas ?? 0} hint="interessadas em parceria" href="/admin/empresas" />
+        <StatCard label="buscas no ranking" value={k.buscas ?? 0} hint={`30 dias · ${(k.ranking_visitas ?? 0).toLocaleString("pt-BR")} visitas`} />
+        <StatCard label="corridas publicadas" value={k.edicoes_publicadas ?? 0} hint="no ranking" href="/admin/corridas" />
+      </section>
+
+      <div className="grid gap-6 xl:grid-cols-[1.2fr_1fr]">
+        <Panel title="precisa de você." action={<span className="font-mono text-xs uppercase">filas</span>}>
+          <ul className="divide-y divide-black/10">
+            {todo.map((t) => (
+              <li key={t.href}>
+                <Link href={t.href} className="flex items-center gap-4 py-3">
+                  <span className={`t-num grid h-12 min-w-12 place-items-center px-2 text-2xl font-black italic ${t.n > 0 ? "bg-pink" : "bg-acid"}`}>{t.n}</span>
+                  <span className="flex-1 font-bold">{t.label}</span>
+                  <span aria-hidden>→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+        <Panel title="fundadores.">
+          <p className="t-num text-5xl font-black italic">{(k.fundadores ?? 0).toLocaleString("pt-BR")}<span className="text-xl text-black/60"> / {cap.toLocaleString("pt-BR")}</span></p>
+          <div className="mt-4 h-6 border-2 border-black bg-white"><div className="h-full origin-left bg-acid" style={{ transform: `scaleX(${fundPct / 100})` }} /></div>
+          <p className="mt-2 text-sm text-black/75">Vagas restantes: <strong>{Math.max(0, cap - (k.fundadores ?? 0)).toLocaleString("pt-BR")}</strong>.</p>
+        </Panel>
       </div>
-      <div className="grid gap-6 md:grid-cols-3">
-        <section className={box}><h2 className="font-bold">conversão por etapa</h2><ul className="mt-2 space-y-1">{steps.map((s) => <li key={s.step} className="flex justify-between"><span>etapa {s.step}</span><span className="t-num">{s.n}</span></li>)}</ul></section>
-        <section className={box}><h2 className="font-bold">eventos (30 dias)</h2><ul className="mt-2 space-y-1">{funnel.map((f) => <li key={f.name} className="flex justify-between"><span>{f.name}</span><span className="t-num">{f.n}</span></li>)}</ul></section>
-        <section className={box}><h2 className="font-bold">identidades por UF (agregado)</h2><ul className="mt-2 space-y-1">{byUf.map((u) => <li key={u.uf} className="flex justify-between"><span>{u.uf}</span><span className="t-num">{u.n}</span></li>)}</ul></section>
+
+      <Panel title="cadastros por dia." action={<span className="font-mono text-xs uppercase">últimos 30 dias</span>}>
+        <DailyBars days={o.daily} label="Cadastros por dia" />
+      </Panel>
+
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Panel title="funil do cadastro.">
+          <BarList items={o.funnel.map((f, i) => ({ ...f, hint: i === 0 || !o.funnel[0]!.value ? undefined : `${Math.round((f.value / o.funnel[0]!.value) * 100)}%` }))} max={o.funnel[0]?.value || 1} />
+          <p className="mt-3 text-xs text-black/70">Quantas contas chegaram a cada passo. Onde a barra cai muito, as pessoas estão desistindo.</p>
+        </Panel>
+        <Panel title="de onde vieram.">
+          {o.sources.length ? <BarList items={o.sources} /> : <p className="text-black/70">Ainda sem cadastros nos últimos 30 dias.</p>}
+          <p className="mt-3 text-xs text-black/70">Origem do link (utm_source) dos cadastros dos últimos 30 dias.</p>
+        </Panel>
       </div>
-      <section className={box}><h2 className="font-bold">reivindicações de resultados · {claims.length} em análise</h2>
-        <p className="mt-1 text-xs text-mute">Aprovar vincula o resultado à identidade (reversível pela auditoria). Exija evidência quando o peito não conferir ou o nome divergir.</p>
-        <table className="mt-2 w-full"><thead className="text-left text-mute"><tr><th>atleta</th><th>resultado</th><th>evidência</th><th>decisão</th></tr></thead>
-          <tbody>{claims.map((c) => { const ev = (c.evidence ?? {}) as { bibMatch?: boolean; nameSimilarity?: number; documentId?: string | null; note?: string | null }; return (
-            <tr key={`${c.athlete_id}-${c.result_id}`} className="border-t border-black/10 align-top">
-              <td className="py-2">{String(c.claimant)}<br /><span className="t-num text-mute">{String(c.registration_number)}</span></td>
-              <td className="py-2">{String(c.result_name)}<br /><span className="text-mute">{String(c.event)} {String(c.year)} · {String(c.distance)} · peito {String(c.bib_number ?? "—")}</span></td>
-              <td className="py-2">{ev.bibMatch ? "✅ peito confere" : "⚠️ peito não confere"}<br />nome {Math.round((ev.nameSimilarity ?? 0) * 100)}%{ev.documentId ? " · comprovante anexado" : ""}{ev.note ? <><br /><em>{ev.note}</em></> : null}</td>
-              <td className="py-2">
-                <form action={reviewClaimAction} className="flex flex-wrap gap-1">
-                  <input type="hidden" name="athleteId" value={String(c.athlete_id)} /><input type="hidden" name="resultId" value={String(c.result_id)} />
-                  <input name="reason" placeholder="motivo" className="w-32 border border-black/20 px-1" />
-                  <button name="decision" value="APPROVED" className="bg-black px-2 py-1 text-white">aprovar</button>
-                  <button name="decision" value="REJECTED" className="border border-black px-2 py-1">rejeitar</button>
-                </form>
-              </td>
-            </tr>); })}</tbody></table>
-      </section>
-      <section className={box}><h2 className="font-bold">identidades recentes</h2>
-        <table className="mt-2 w-full"><thead className="text-left text-mute"><tr><th>nome</th><th>registro</th><th>fundador</th><th>UF</th><th>emissão</th></tr></thead>
-          <tbody>{recent.map((r) => <tr key={String(r.registration_number)} className="border-t border-black/10"><td>{String(r.display_name)}</td><td className="t-num">{String(r.registration_number)}</td><td>{String(r.founder_number ?? "—")}</td><td>{String(r.uf ?? "—")}</td><td>{new Date(String(r.issued_at)).toLocaleString("pt-BR")}</td></tr>)}</tbody></table>
-      </section>
-      <section className={box}><h2 className="font-bold">leads comerciais</h2>
-        <table className="mt-2 w-full"><thead className="text-left text-mute"><tr><th>empresa</th><th>contato</th><th>porte</th><th>interesse</th><th>status</th></tr></thead>
-          <tbody>{leads.map((l, i) => <tr key={i} className="border-t border-black/10"><td>{String(l.company)}</td><td>{String(l.contact_name)}</td><td>{String(l.company_size ?? "—")}</td><td>{(l.interest as string[]).join(", ")}</td><td>{String(l.status)}</td></tr>)}</tbody></table>
-      </section>
-      <p className="text-xs text-mute">Documentos privados dos atletas não são acessíveis por este painel. Cada acesso ao admin fica registrado em audit_logs.</p>
-    </main>
+
+      <Panel title="o brasil no nosso pace.">
+        <div className="grid items-start gap-6 lg:grid-cols-[1fr_1fr]">
+          <UfHeatMap counts={o.byUf} />
+          <div className="space-y-6">
+            <div><p className="t-label mb-2">por região</p><BarList items={o.byRegion} /></div>
+            <div><p className="t-label mb-2">estados com mais carteirinhas</p>{o.topUf.length ? <BarList items={o.topUf} /> : <p className="text-black/70">Ainda sem carteirinhas.</p>}</div>
+          </div>
+        </div>
+      </Panel>
+
+      <p className="text-xs text-black/70">Documentos privados dos corredores não aparecem no painel. Cada acesso e cada ação ficam registrados em Atividades.</p>
+    </>
   );
 }

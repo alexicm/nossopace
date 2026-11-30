@@ -110,7 +110,7 @@ export async function validatedResults(athleteId: string): Promise<ValidatedResu
 }
 
 /** Revisão administrativa: aprovar vincula o resultado à identidade (reversível), rejeitar registra o motivo. */
-export async function reviewClaim(adminProfileId: string, athleteId: string, resultId: string, decision: "APPROVED" | "REJECTED", reason: string) {
+export async function reviewClaim(adminProfileId: string, athleteId: string, resultId: string, decision: "APPROVED" | "REJECTED" | "EVIDENCE_REQUESTED", reason: string) {
   const d = await db();
   await d.transaction(async (tx) => {
     if (decision === "APPROVED") {
@@ -125,11 +125,26 @@ export async function reviewClaim(adminProfileId: string, athleteId: string, res
   });
 }
 
-export async function pendingClaims() {
+export type ClaimQueue = "conferir" | "comprovante" | "decididos";
+
+/** Fila de pedidos "é meu" para o painel (com e-mail do dono só para o aviso; nunca exibido em massa). */
+export async function claimQueue(queue: ClaimQueue = "conferir") {
+  const where = queue === "conferir" ? "c.status = 'PENDING'" : queue === "comprovante" ? "c.status = 'EVIDENCE_REQUESTED'" : "c.status in ('APPROVED','REJECTED')";
+  const order = queue === "decididos" ? "c.created_at desc" : "c.created_at";
   return (await db()).query<Record<string, unknown>>(
-    `select c.athlete_id, c.result_id, c.evidence, c.created_at::text created_at, a.display_name claimant, i.registration_number,
-            r.normalized_athlete_name result_name, r.bib_number, ev.name event, ed.year, dist.label distance
+    `select c.athlete_id, c.result_id, c.status, c.evidence, c.created_at::text created_at, a.display_name claimant, i.registration_number,
+            r.normalized_athlete_name result_name, r.bib_number, r.official_time_ms, r.gross_time_ms, r.net_time_ms, r.reported_time_ms,
+            ev.name event, ed.year, dist.label distance
        from result_claims c join athletes a on a.id = c.athlete_id join athlete_identities i on i.athlete_id = a.id
        join race_results r on r.id = c.result_id join race_editions ed on ed.id = r.edition_id join race_events ev on ev.id = ed.event_id
-       join race_distances dist on dist.id = r.distance_id where c.status = 'PENDING' order by c.created_at limit 100`);
+       join race_distances dist on dist.id = r.distance_id where ${where} order by ${order} limit 100`);
+}
+
+/** Compatibilidade: pendentes (PENDING). */
+export const pendingClaims = () => claimQueue("conferir");
+
+/** E-mail da conta dona de um atleta (para avisos do painel). */
+export async function ownerEmail(athleteId: string): Promise<string | null> {
+  const [r] = await (await db()).query<{ email: string }>(`select email from profiles where athlete_id = $1`, [athleteId]);
+  return r?.email ?? null;
 }

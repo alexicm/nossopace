@@ -110,8 +110,3 @@ export async function signOut() {
   jar.delete(DEMO_COOKIE);
 }
 
-export async function isAdmin(p: Profile | null): Promise<boolean> {
-  if (!p) return false;
-  const allow = (process.env.ADMIN_EMAILS ?? "").split(",").map((e) => normalizeEmail(e)).filter(Boolean);
-  return allow.includes(normalizeEmail(p.email));
-}

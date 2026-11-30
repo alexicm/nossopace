@@ -53,7 +53,11 @@ const key = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCas
 export async function seedSimulation(d: Db): Promise<void> {
   if (!SIMULATED_DATA) return;
   const [done] = await d.query(`select 1 from race_events where slug = $1`, [RACES.at(-1)!.slug]);
-  if (done) return;
+  if (!done) await seedRaces(d);
+  await seedPanel(d);
+}
+
+async function seedRaces(d: Db) {
   const r = rng(20270101);
   const pick = <T,>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)]!;
   for (const race of RACES) {
@@ -99,4 +103,112 @@ export async function seedSimulation(d: Db): Promise<void> {
       }
     });
   }
+}
+
+// Peso aproximado de cada UF nos cadastros simulados (mais gente onde há mais corredores).
+const UF_WEIGHT: [string, string, number][] = [
+  ["SP", "São Paulo", 22], ["RJ", "Rio de Janeiro", 10], ["MG", "Belo Horizonte", 9], ["RS", "Porto Alegre", 6], ["PR", "Curitiba", 6], ["BA", "Salvador", 6],
+  ["SC", "Florianópolis", 4], ["PE", "Recife", 4], ["CE", "Fortaleza", 4], ["GO", "Goiânia", 4], ["DF", "Brasília", 4], ["PA", "Belém", 3], ["ES", "Vitória", 2],
+  ["AM", "Manaus", 2], ["MA", "São Luís", 2], ["PB", "João Pessoa", 2], ["RN", "Natal", 2], ["MT", "Cuiabá", 2], ["MS", "Campo Grande", 2], ["AL", "Maceió", 1],
+  ["PI", "Teresina", 1], ["SE", "Aracaju", 1], ["TO", "Palmas", 1], ["RO", "Porto Velho", 1], ["AP", "Macapá", 1], ["AC", "Rio Branco", 1], ["RR", "Boa Vista", 1],
+];
+const REGION_OF: Record<string, string> = { AC: "Norte", AM: "Norte", AP: "Norte", PA: "Norte", RO: "Norte", RR: "Norte", TO: "Norte", AL: "Nordeste", BA: "Nordeste", CE: "Nordeste", MA: "Nordeste", PB: "Nordeste", PE: "Nordeste", PI: "Nordeste", RN: "Nordeste", SE: "Nordeste", DF: "Centro-Oeste", GO: "Centro-Oeste", MS: "Centro-Oeste", MT: "Centro-Oeste", ES: "Sudeste", MG: "Sudeste", RJ: "Sudeste", SP: "Sudeste", PR: "Sul", RS: "Sul", SC: "Sul" };
+
+/** Dados simulados do PAINEL (cadastros, pedidos, LGPD, assessorias, empresas, buscas). E-mails @simulacao.invalid. */
+async function seedPanel(d: Db) {
+  const [done] = await d.query(`select 1 from profiles where email like '%@simulacao.invalid' limit 1`);
+  if (done) return;
+  const r = rng(20270202);
+  const pick = <T,>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)]!;
+  const totalW = UF_WEIGHT.reduce((a, b) => a + b[2], 0);
+  const pickUf = () => { let x = r() * totalW; for (const u of UF_WEIGHT) { x -= u[2]; if (x <= 0) return u; } return UF_WEIGHT[0]!; };
+  const UTM = ["instagram", "instagram", "instagram", "whatsapp", "whatsapp", "direto", "direto", "assessoria", "google", "tiktok"];
+  const completed: { athleteId: string; profileId: string; name: string }[] = [];
+
+  await d.transaction(async (tx) => {
+    for (let i = 0; i < 420; i++) {
+      const sex = r() < 0.5 ? "F" : "M";
+      const name = `${pick(sex === "F" ? F : M)} ${pick(S)}`;
+      const [uf, city] = pickUf();
+      const daysAgo = Math.floor(Math.pow(r(), 0.6) * 30); // mais cadastros nos dias recentes
+      const created = `now() - interval '${daysAgo} days' - interval '${Math.floor(r() * 1400)} minutes'`;
+      const step = r() < 0.72 ? 7 : 1 + Math.floor(r() * 6);
+      const [a] = await tx.query<{ id: string }>(
+        `insert into athletes (display_name, name_key, sex, state, city, verification_status, indexable, slug) values ($1,$2,$3,$4,$5,'PENDING',false,$6) returning id`,
+        [name, key(name), sex, uf, city, `sim-${i}-${key(name).replace(/[^a-z]+/g, "-")}`]);
+      const [p] = await tx.query<{ id: string }>(
+        `insert into profiles (email, email_verified_at, full_name, athlete_id, onboarding_step, status, acquisition, created_at)
+         values ($1, now(), $2, $3, $4, $5, $6, ${created}) returning id`,
+        [`sim-${i}@simulacao.invalid`, name, a!.id, step, step === 7 ? "ACTIVE" : "ONBOARDING", JSON.stringify({ utm_source: pick(UTM) })]);
+      if (step >= 4) await tx.query(`insert into athlete_locations (athlete_id, city, uf, region, source) values ($1,$2,$3,$4,'manual')`, [a!.id, city, uf, REGION_OF[uf]]);
+      if (step === 7) {
+        await tx.query(`select public.issue_athlete_identity($1, $2)`, [a!.id, `sim-token-${i}-${Math.floor(r() * 1e9)}`]);
+        await tx.query(`update athlete_identities set issued_at = (select created_at from profiles where id = $2) + interval '6 minutes' where athlete_id = $1`, [a!.id, p!.id]);
+        await tx.query(`insert into privacy_preferences (athlete_id) values ($1) on conflict do nothing`, [a!.id]);
+        completed.push({ athleteId: a!.id, profileId: p!.id, name });
+      }
+    }
+
+    // Pedidos "é meu" sobre resultados simulados.
+    const results = await tx.query<{ id: string; name: string }>(`select id, normalized_athlete_name name from race_results where natural_key like 'sim-%' and finish_status = 'FINISHED' order by natural_key limit 40`);
+    const statuses = ["PENDING", "PENDING", "PENDING", "PENDING", "PENDING", "PENDING", "EVIDENCE_REQUESTED", "EVIDENCE_REQUESTED", "EVIDENCE_REQUESTED", "APPROVED", "APPROVED", "APPROVED", "APPROVED", "REJECTED"];
+    for (let i = 0; i < statuses.length && i < results.length && i < completed.length; i++) {
+      const c = completed[i * 7 % completed.length]!;
+      const st = statuses[i]!;
+      await tx.query(`insert into result_claims (athlete_id, result_id, status, evidence, reviewed_by, created_at) values ($1,$2,$3,$4,$5, now() - interval '${i} hours') on conflict do nothing`,
+        [c.athleteId, results[i]!.id, st, JSON.stringify({ bib: String(1000 + i), bibMatch: i % 3 !== 0, nameSimilarity: 0.55 + (i % 5) * 0.1, simulacao: true }), st === "APPROVED" || st === "REJECTED" ? "simulacao" : null]);
+      if (st === "APPROVED") await tx.query(`update race_results set athlete_id = $2, identity_verification_status = 'VALIDATED' where id = $1`, [results[i]!.id, c.athleteId]);
+    }
+
+    // Pedidos LGPD (referência = id da conta, nunca CPF).
+    const lgpd: [string, string, number][] = [["removal", "OPEN", 2], ["access", "IN_REVIEW", 6], ["correction", "OPEN", 11], ["portability", "DONE", 20], ["opposition", "OPEN", 13]];
+    for (const [i, [type, status, days]] of lgpd.entries()) {
+      await tx.query(`insert into privacy_requests (request_type, status, subject_reference, description, created_at, resolved_at) values ($1,$2,$3,$4, now() - interval '${days} days', $5)`,
+        [type, status, `profile:${completed[i * 11 % completed.length]!.profileId}`, "Pedido simulado para demonstração do painel.", status === "DONE" ? new Date().toISOString() : null]);
+    }
+
+    // Assessorias simuladas (sem CNPJ real: nada de número que possa ser de uma empresa de verdade).
+    const clubs: [string, string, string, string, string, string, string][] = [
+      ["Simulação · Assessoria Passo Certo", "ASSESSORIA", "SP", "São Paulo", "APROVADA", "CNPJ_VERIFICADO", "51-150"],
+      ["Simulação · Turma do Asfalto", "GRUPO", "RJ", "Rio de Janeiro", "APROVADA", "APROVADA", "21-50"],
+      ["Simulação · Corre Comunidade", "CLUBE", "PE", "Recife", "EM_ANALISE", "CADASTRADA", "151-500"],
+      ["Simulação · Pé na Pista", "ASSESSORIA", "MG", "Belo Horizonte", "EM_ANALISE", "CADASTRADA", "21-50"],
+      ["Simulação · Equipe Ritmo Bom", "ASSESSORIA", "RS", "Porto Alegre", "APROVADA", "CNPJ_VERIFICADO", "51-150"],
+      ["Simulação · Clube do Amanhecer", "CLUBE", "GO", "Goiânia", "EM_ANALISE", "CADASTRADA", "1-20"],
+      ["Simulação · Fôlego Running", "ASSESSORIA", "PA", "Belém", "EM_ANALISE", "CADASTRADA", "51-150"],
+      ["Simulação · Galera da Orla", "GRUPO", "CE", "Fortaleza", "RECUSADA", "CADASTRADA", "21-50"],
+    ];
+    for (const [i, [name, kind, uf, city, status, level, range]] of clubs.entries()) {
+      const owner = completed[(i * 13 + 5) % completed.length]!;
+      const hasCnpj = level === "CNPJ_VERIFICADO" || i === 3;
+      await tx.query(
+        `insert into running_clubs (slug, owner_profile_id, name, kind, instagram, members_range, training_cities, contact_name, contact_role, contact_email, contact_phone, city, uf, cep,
+           cnpj_status, cnpj_data, cnpj_checked_at, status, level, review_note, reviewed_by, reviewed_at, created_at)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,'Fundador(a)',$9,'(00) 90000-0000',$10,$11,'00000000',$12,$13,$14,$15,$16,$17,$18,$19, now() - interval '${i * 3 + 1} days')`,
+        [`sim-club-${i}`, owner.profileId, name, kind, `simulacao_${i}`, range, [city], owner.name, `sim-club-${i}@simulacao.invalid`, city, uf,
+         hasCnpj ? "ATIVA" : null, hasCnpj ? JSON.stringify({ razao_social: `${name.replace("Simulação · ", "").toUpperCase()} LTDA (SIMULAÇÃO)`, situacao: "ATIVA", municipio: city, uf, atividade: "Atividades de condicionamento físico", simulado: true }) : null,
+         hasCnpj ? new Date().toISOString() : null, status, level, status === "RECUSADA" ? "Simulação: Instagram não encontrado." : null, status === "EM_ANALISE" ? null : "simulacao", status === "EM_ANALISE" ? null : new Date().toISOString()]);
+    }
+
+    // Empresas simuladas.
+    const leads: [string, string, string, string][] = [
+      ["Simulação · Hidrata Mais", "parceria", "NEW", "51-200"], ["Simulação · Tênis Veloz", "parceria", "CONTACTED", "201-1000"],
+      ["Simulação · Banco do Corredor", "parceria", "QUALIFIED", "1000+"], ["Simulação · Farmácia Saúde Já", "apoio_atletas", "NEW", "1000+"],
+      ["Simulação · Academia Movimento", "parceria", "NEW", "11-50"], ["Simulação · Seguros Passo Firme", "apoio_atletas", "CONTACTED", "201-1000"],
+      ["Simulação · Café da Largada", "parceria", "CLOSED", "11-50"], ["Simulação · Relógios Tempo Certo", "parceria", "NEW", "51-200"],
+    ];
+    for (const [i, [company, track, status, size]] of leads.entries()) {
+      await tx.query(`insert into sponsor_leads (company, contact_name, email, company_size, interest, message, status, track, created_at) values ($1,$2,$3,$4,$5,$6,$7,$8, now() - interval '${i * 2 + 1} days')`,
+        [company, `${pick(F)} ${pick(S)}`, `contato-${i}@simulacao.invalid`, size, track === "parceria" ? ["patrocinio", "beneficios"] : ["apoio_atletas"], "Mensagem simulada para demonstração.", status, track]);
+    }
+
+    // Buscas e visitas ao ranking (só contagem).
+    await tx.query(`insert into analytics_events (name, props, created_at)
+      select case when g % 3 = 0 then 'ranking_search' else 'ranking_viewed' end, '{"simulacao":true}'::jsonb, now() - ((g % 30) || ' days')::interval - ((g * 37 % 1440) || ' minutes')::interval
+        from generate_series(1, 1800) g`);
+    await tx.query(`insert into audit_logs (actor_type, actor_id, action, entity_type, entity_id, created_at) values
+      ('user','equipe@simulacao.invalid','claim.approved','race_result',null, now() - interval '3 hours'),
+      ('user','equipe@simulacao.invalid','club.approve','running_club',null, now() - interval '1 day'),
+      ('user','dados@simulacao.invalid','edition.publish','race_edition',null, now() - interval '2 days')`);
+  });
 }

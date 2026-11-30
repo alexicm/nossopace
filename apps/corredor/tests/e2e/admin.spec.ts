@@ -1,0 +1,29 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("painel: sem login não aparece (404)", async ({ request }) => {
+  expect((await request.get("/admin")).status()).toBe(404);
+});
+
+test("painel de exemplo: abre só leitura, com números, filas e mapa; sai pelo botão", async ({ page }) => {
+  await page.goto("/admin/demo");
+  await expect(page).toHaveURL(/\/admin$/);
+  await expect(page.getByRole("status").filter({ hasText: "painel de exemplo" })).toContainText("nada pode ser alterado");
+  await expect(page.getByRole("heading", { name: "visão geral." })).toBeVisible();
+  await expect(page.getByText("precisa de você.")).toBeVisible();
+  await expect(page.getByRole("img", { name: /Mapa do Brasil: carteirinhas por estado/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
+  await page.getByRole("link", { name: "sair do exemplo" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  expect((await page.request.get("/admin")).status()).toBe(404);
+});
+
+test("painel de exemplo: fila de pedidos aparece, mas os botões não funcionam", async ({ page }) => {
+  await page.goto("/admin/demo");
+  await page.goto("/admin/pedidos");
+  await expect(page.getByRole("heading", { name: /pedidos “é meu”/ })).toBeVisible();
+  await expect(page.getByText(/Painel de exemplo: você vê a fila/)).toBeVisible();
+  for (const b of await page.getByRole("button", { name: "aprovar" }).all()) await expect(b).toBeDisabled();
+});

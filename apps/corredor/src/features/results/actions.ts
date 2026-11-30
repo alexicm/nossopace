@@ -1,9 +1,11 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { currentProfile, isAdmin } from "@/lib/server/auth";
+import { currentProfile } from "@/lib/server/auth";
+import { requireCan } from "@/features/admin/access";
 import { rateLimit } from "@/lib/server/rate-limit";
-import { findCandidates, reviewClaim, submitClaim, withdrawClaim, type Candidate } from "./service";
+import { sendEmail } from "@/lib/server/email";
+import { findCandidates, ownerEmail, reviewClaim, submitClaim, withdrawClaim, type Candidate } from "./service";
 
 async function me() {
   const p = await currentProfile();
@@ -37,9 +39,20 @@ export async function withdrawClaimAction(resultId: string) {
 }
 
 export async function reviewClaimAction(form: FormData) {
-  const p = await currentProfile();
-  if (!(await isAdmin(p))) throw new Error("sem permissão");
-  const decision = form.get("decision") === "APPROVED" ? "APPROVED" : "REJECTED";
-  await reviewClaim(p!.id, String(form.get("athleteId")), String(form.get("resultId")), decision, String(form.get("reason") ?? ""));
-  revalidatePath("/admin");
+  const staff = await requireCan("claims.review");
+  const d = String(form.get("decision"));
+  const decision = d === "APPROVED" ? "APPROVED" : d === "EVIDENCE_REQUESTED" ? "EVIDENCE_REQUESTED" : "REJECTED";
+  const athleteId = String(form.get("athleteId"));
+  const reason = String(form.get("reason") ?? "").slice(0, 300);
+  await reviewClaim(staff.actor, athleteId, String(form.get("resultId")), decision, reason);
+  // Aviso ao corredor (sem travar a revisão se o e-mail falhar).
+  const to = await ownerEmail(athleteId);
+  if (to && !to.endsWith(".invalid")) {
+    const msg = decision === "APPROVED" ? "Boa! Conferimos sua corrida e ela já está no seu perfil, com medalhas e melhores tempos."
+      : decision === "EVIDENCE_REQUESTED" ? `Precisamos de um comprovante para conferir sua corrida (foto do número de peito, certificado ou e-mail da inscrição). Envie em Meus documentos e peça de novo.${reason ? ` Recado da equipe: ${reason}` : ""}`
+      : `Não conseguimos confirmar que essa corrida é sua.${reason ? ` Motivo: ${reason}` : ""} Se achar que é engano, peça de novo com um comprovante.`;
+    await sendEmail(to, "Atualização do seu pedido no Nosso Pace", `<p style="font-family:sans-serif">${msg}</p>`, msg).catch(() => {});
+  }
+  revalidatePath("/admin", "layout");
+  revalidatePath("/minha-conta", "layout");
 }
