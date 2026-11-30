@@ -28,3 +28,18 @@ export async function municipalities(uf: string): Promise<Array<{ id: number; no
   if (!res.ok) return [];
   return ((await res.json()) as Array<{ id: number; nome: string }>).map((m) => ({ id: m.id, nome: m.nome }));
 }
+
+/** Endereço completo (para ASSESSORIAS/empresas, nunca para corredores): rua e bairro pelo ViaCEP. */
+export async function lookupAddress(cepRaw: string): Promise<{ ok: true; street: string; district: string; city: string; uf: string } | { ok: false; error: "INVALID" | "NOT_FOUND" | "UNAVAILABLE" }> {
+  const cep = cepRaw.replace(/\D/g, "");
+  if (!/^\d{8}$/.test(cep)) return { ok: false, error: "INVALID" };
+  try {
+    const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`, { signal: AbortSignal.timeout(5000), next: { revalidate: 86400 } });
+    if (!res.ok) return { ok: false, error: "UNAVAILABLE" };
+    const d = (await res.json()) as { erro?: boolean | string; logradouro?: string; bairro?: string; localidade?: string; uf?: string };
+    if (d.erro || !d.uf || !d.localidade) return { ok: false, error: "NOT_FOUND" };
+    return { ok: true, street: d.logradouro ?? "", district: d.bairro ?? "", city: d.localidade, uf: d.uf };
+  } catch {
+    return { ok: false, error: "UNAVAILABLE" };
+  }
+}

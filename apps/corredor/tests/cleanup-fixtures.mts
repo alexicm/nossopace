@@ -10,6 +10,7 @@ if (ids.length) {
 if (process.argv.includes("--purge")) {
   // Só banco LOCAL de demonstração: remove por completo as contas de teste e reconta o contador de fundadores.
   await db.query(`delete from sponsor_leads where email like '%@exemplo.test'`);
+  await db.query(`delete from audit_logs where actor_id like '%@exemplo.test'`);
   if (ids.length) {
     await db.query(`delete from athlete_documents where athlete_id = any($1::uuid[])`, [ids]);
     await db.query(`delete from document_folders where athlete_id = any($1::uuid[])`, [ids]);

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatPace, formatRaceTime } from "@trb/shared";
+import { approvedClubsByTeamKey } from "@/features/clubs/service";
+import { ClubSeal } from "@/features/clubs/Levels";
 import { RankingSearch } from "@/features/ranking/SearchRunner";
 import { SIMULATED_DATA } from "@/lib/server/simulation";
 import { RunzStars, Strip } from "@/components/paper/Paper";
@@ -50,6 +52,7 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
     nationalRanking({ def, sex, age: sp.fe ?? null, uf: sp.uf ?? null, team: sp.eq ?? null, year, cls }),
     top100Events(def, sex, year), teamRankings(def, sex, year), events(), sp.q ? searchAll(sp.q) : Promise.resolve(null),
   ]);
+  const clubs = await approvedClubsByTeamKey();
   const s = stats[sex];
   const BANNER = PREVIEW || SIMULATED_DATA;
 
@@ -267,14 +270,14 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
           <div className="col-span-full grid gap-6 md:grid-cols-2">
             <div className="bg-paper p-5 text-black">
               <p className="t-label">mais gente</p><h3 className="text-2xl font-black italic">mais chegadas.</h3>
-              <ol className="mt-4 divide-y divide-black/10">{teams.volume.map((t, i) => <li key={t.key} className="grid grid-cols-[2rem_1fr_auto] gap-2 py-2"><span className="t-num font-black italic">{i + 1}</span><span className="truncate">{t.name}</span><span className="t-num font-mono">{t.finishers}</span></li>)}</ol>
+              <ol className="mt-4 divide-y divide-black/10">{teams.volume.map((t, i) => <li key={t.key} className="grid grid-cols-[2rem_1fr_auto] gap-2 py-2"><span className="t-num font-black italic">{i + 1}</span><TeamName name={t.name} club={clubs.get(t.key)} /><span className="t-num font-mono">{t.finishers}</span></li>)}</ol>
             </div>
             <div className="bg-sun p-5 text-black">
               <p className="t-label">mais rápidas · {sex === "F" ? "feminino" : "masculino"}</p><h3 className="text-2xl font-black italic">média dos 3 melhores tempos.</h3>
-              <ol className="mt-4 divide-y divide-black/15">{teams.efficiency.length ? teams.efficiency.map((t, i) => <li key={t.key} className="grid grid-cols-[2rem_1fr_auto] gap-2 py-2"><span className="t-num font-black italic">{i + 1}</span><span className="truncate">{t.name}</span><span className="t-num font-mono">{formatRaceTime(t.avgTop3)}</span></li>) : <li className="py-2">Nenhuma equipe com 3 ou mais corredores neste filtro.</li>}</ol>
+              <ol className="mt-4 divide-y divide-black/15">{teams.efficiency.length ? teams.efficiency.map((t, i) => <li key={t.key} className="grid grid-cols-[2rem_1fr_auto] gap-2 py-2"><span className="t-num font-black italic">{i + 1}</span><TeamName name={t.name} club={clubs.get(t.key)} /><span className="t-num font-mono">{formatRaceTime(t.avgTop3)}</span></li>) : <li className="py-2">Nenhuma equipe com 3 ou mais corredores neste filtro.</li>}</ol>
             </div>
           </div>
-          <p className="col-span-full text-sm text-white/75">Se o nome da equipe foi escrito de jeitos diferentes, ela aparece separada. Em breve, as assessorias vão poder arrumar isso.</p>
+          <p className="col-span-full text-sm text-white/75">Se o nome da equipe foi escrito de jeitos diferentes, ela aparece separada. Assessorias cadastradas e aprovadas aparecem com o nome oficial e o selo. <a href="/assessorias" className="underline">Cadastre a sua</a>.</p>
         </div>
       </section>
 
@@ -326,3 +329,9 @@ function faixa(age: string | null, cat: string | null) { return age ?? (cat && /
 function pct(v: number | null) { return v === null ? "—" : `${v.toLocaleString("pt-BR")}%`; }
 function paceOf(ms: number, def: DistanceDef) { const km = def.key === "5K" ? 5 : def.key === "10K" ? 10 : def.key === "HALF_MARATHON" ? 21.0975 : 42.195; return Math.round(ms / 1000 / km); }
 
+
+/** Nome da equipe no ranking: com assessoria aprovada, mostra o nome oficial + selo. */
+function TeamName({ name, club }: { name: string; club?: { name: string; level: string } }) {
+  if (!club) return <span className="truncate">{name}</span>;
+  return <span className="flex min-w-0 items-center gap-1.5"><span className="truncate font-bold">{club.name}</span><ClubSeal level={club.level} compact /></span>;
+}

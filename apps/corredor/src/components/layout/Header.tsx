@@ -10,6 +10,7 @@ import { Logo } from "@/components/ui/Logo";
 const NAV = [
   { href: "/ranking", label: "Ranking" },
   { href: "/eventos", label: "Calendário" },
+  { href: "/assessorias", label: "Assessorias" },
   { href: "/movimento", label: "O movimento" },
 ];
 

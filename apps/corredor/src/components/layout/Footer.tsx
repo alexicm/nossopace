@@ -14,7 +14,7 @@ export function Footer() {
           <p className="t-label text-white/60">plataforma</p>
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link href="/cadastro">Minha carteirinha</Link></li><li><Link href="/ranking">Ranking</Link></li>
-            <li><Link href="/eventos">Calendário</Link></li><li><Link href="/movimento">O movimento</Link></li>
+            <li><Link href="/eventos">Calendário</Link></li><li><Link href="/assessorias">Assessorias</Link></li><li><Link href="/empresas">Para empresas</Link></li><li><Link href="/movimento">O movimento</Link></li>
           </ul>
         </nav>
         <nav className="col-span-2 md:col-span-2 lg:col-start-10" aria-label="Legal">

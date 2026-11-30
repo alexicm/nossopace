@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: { default: "Painel", template: "%s ·
 export const dynamic = "force-dynamic";
 
 /** Módulos já entregues (o resto aparece como "em breve" no menu). */
-const READY = ["/admin", "/admin/pedidos"];
+const READY = ["/admin", "/admin/pedidos", "/admin/assessorias", "/admin/empresas"];
 
 /** Painel de gestão: sóbrio, legível no celular, papel visível o tempo todo. */
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
