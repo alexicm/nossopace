@@ -34,7 +34,7 @@ async function signup(page: Page, email: string, name: string, seed: number) {
 
 async function staffLogin(page: Page) {
   await page.goto("/entrar");
-  await page.getByLabel("e-mail").fill("admin.fixture@exemplo.test");
+  await page.getByLabel("e-mail").fill("admin.fixture.lgpd@exemplo.test");
   await page.getByRole("button", { name: "Receber código" }).click();
   await page.getByLabel(/código enviado/).fill(await code(page));
   await page.getByRole("button", { name: "Entrar" }).click();

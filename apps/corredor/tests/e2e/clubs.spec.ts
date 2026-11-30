@@ -55,7 +55,7 @@ test("assessoria: cadastro com CNPJ → em análise → equipe aprova → nível
   // Equipe aprova
   const ctx = await browser.newContext();
   const admin = await ctx.newPage();
-  await loginByCode(admin, "admin.fixture@exemplo.test");
+  await loginByCode(admin, "admin.fixture.clubes@exemplo.test");
   await admin.goto("/admin/assessorias?status=EM_ANALISE");
   await admin.getByRole("link", { name: new RegExp(name) }).click();
   await expect(admin.getByText("ativo na Receita")).toBeVisible();
@@ -83,7 +83,7 @@ test("empresa: escolhe o caminho, envia e aparece no quadro do painel", async ({
 
   const ctx = await browser.newContext();
   const admin = await ctx.newPage();
-  await loginByCode(admin, "admin.fixture@exemplo.test");
+  await loginByCode(admin, "admin.fixture.empresas@exemplo.test");
   await admin.goto("/admin/empresas?caminho=apoio_atletas");
   const card = admin.locator("[data-lead]").filter({ hasText: company });
   await expect(card).toBeVisible();

@@ -298,8 +298,8 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
               <li key={e.slug + e.year}>
                 <Link href={`/ranking/provas/${e.slug}/${e.year}`} className="grid grid-cols-[auto_1fr] gap-5 border-2 border-black p-5 transition-transform hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#000]">
                   <DateBlock date={e.date} />
-                  <div>
-                    <p className="text-xl font-black italic">{e.event} {e.year}</p>
+                  <div className="min-w-0">
+                    <p className="break-words text-xl font-black italic">{e.event} {e.year}</p>
                     <p className="text-sm text-black/75">{e.city ?? ""}{e.uf ? ` · ${e.uf}` : ""} · {e.finishers.toLocaleString("pt-BR")} chegadas{e.timing ? ` · ${e.timing}` : ""}</p>
                     <div className="mt-3 flex flex-wrap gap-2">{e.dist.map(([l, n]) => <span key={l} className="border border-black px-2 py-1 font-mono text-xs"><strong>{l}</strong> | {n.toLocaleString("pt-BR")}</span>)}</div>
                   </div>

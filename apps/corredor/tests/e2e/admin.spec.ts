@@ -30,7 +30,7 @@ test("painel de exemplo: fila de pedidos aparece, mas os botões não funcionam"
 
 test("painel de exemplo: todas as telas abrem, sem rolagem lateral e sem violações sérias de acessibilidade", async ({ page }) => {
   await page.goto("/admin/demo");
-  for (const u of ["/admin/corredores", "/admin/lgpd", "/admin/assessorias", "/admin/empresas", "/admin/pedidos?fila=decididos"]) {
+  for (const u of ["/admin/corredores", "/admin/lgpd", "/admin/assessorias", "/admin/empresas", "/admin/pedidos?fila=decididos", "/admin/corridas", "/admin/corridas/nova", "/admin/corridas/importar", "/admin/corridas/importacoes", "/admin/corridas/guia", "/admin/corridas/fontes"]) {
     const r = await page.goto(u);
     expect(r?.status(), u).toBe(200);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), u).toBe(true);

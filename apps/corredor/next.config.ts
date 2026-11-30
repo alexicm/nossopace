@@ -9,8 +9,8 @@ const security = [
 ];
 
 const config: NextConfig = {
-  transpilePackages: ["@trb/shared", "@trb/database", "@trb/ranking-engine"],
-  serverExternalPackages: ["@electric-sql/pglite", "postgres"],
+  transpilePackages: ["@trb/shared", "@trb/database", "@trb/ranking-engine", "@trb/extraction-engine", "@trb/adapters", "@trb/integrity-engine"],
+  serverExternalPackages: ["@electric-sql/pglite", "postgres", "exceljs", "unpdf"],
   // Migrations entram no bundle das funções (vitrine na Vercel aplica as migrations no PGlite em /tmp).
   outputFileTracingIncludes: { "/**": ["../../supabase/migrations/**", "./assets/demo/**"] },
   outputFileTracingRoot: resolve(import.meta.dirname, "../.."),
