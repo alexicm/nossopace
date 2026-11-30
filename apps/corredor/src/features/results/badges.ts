@@ -38,7 +38,7 @@ const RULES: Rule[] = [
   { id: "d30", group: "distancia", label: "30k", sub: "corrida", rule: "Concluir uma prova de 30 km.", tone: "pink", test: (r) => near(r.distanceMm, 30) },
   { id: "d42", group: "distancia", label: "42k", sub: "maratona", rule: "Concluir uma maratona (42,195 km).", tone: "black", test: (r) => near(r.distanceMm, 42.195, 0.01) },
   { id: "ultra", group: "distancia", label: "ultra", sub: "+42 km", rule: "Concluir uma prova acima de 42,2 km.", tone: "flag", test: (r) => (r.distanceMm ?? 0) > 42_300_000 },
-  { id: "first", group: "especial", label: "1ª", sub: "prova validada", rule: "Ter o primeiro resultado validado na sua identidade.", tone: "acid", test: () => true },
+  { id: "first", group: "especial", label: "1ª", sub: "corrida conferida", rule: "Ter a primeira corrida conferida no seu perfil.", tone: "acid", test: () => true },
   { id: "sub25-5", group: "especial", label: "sub 25", sub: "5 km", rule: "5 km abaixo de 25:00.", tone: "cobalt", test: (r) => near(r.distanceMm, 5) && (r.timeMs ?? Infinity) < 25 * 60_000 },
   { id: "sub50-10", group: "especial", label: "sub 50", sub: "10 km", rule: "10 km abaixo de 50:00.", tone: "pink", test: (r) => near(r.distanceMm, 10) && (r.timeMs ?? Infinity) < 50 * 60_000 },
   { id: "sub2-21", group: "especial", label: "sub 2h", sub: "meia", rule: "Meia maratona abaixo de 2:00:00.", tone: "sun", test: (r) => near(r.distanceMm, 21.0975, 0.01) && (r.timeMs ?? Infinity) < 2 * 3_600_000 },
@@ -57,7 +57,7 @@ export function computeBadges(results: ValidatedResult[], opts: { founderNumber:
   });
   badges.push({
     id: "founder", group: "especial", label: "fundador", sub: opts.founderNumber ? `nº ${opts.founderNumber.toLocaleString("pt-BR")}` : "10 mil primeiros",
-    rule: "Estar entre as 10 mil primeiras identidades emitidas (simbólico).", tone: "pink",
+    rule: "Estar entre as 10 mil primeiras carteirinhas (homenagem).", tone: "pink",
     unlocked: opts.founderNumber !== null, unlockedAt: null, evidence: opts.founderNumber ? "identidade emitida" : null,
   });
   return badges;

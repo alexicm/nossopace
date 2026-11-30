@@ -7,14 +7,14 @@ const PROVA = "/ranking/provas/maratona-em-movimento-goiania/2025";
 test("ranking: filtros na URL, posições e snapshot reproduzível", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop");
   await page.goto("/ranking?d=21k&s=F#ranking");
-  await expect(page.getByRole("heading", { name: "o ranking.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "quem foi mais rápido.", exact: true })).toBeVisible();
   const first = page.locator("#ranking tbody tr").first();
   await expect(first.locator("td").first()).toHaveText(/^1=?$/);
   const hash1 = await page.locator("text=/saída [0-9a-f]{16}/").textContent();
   await page.reload();
   expect(await page.locator("text=/saída [0-9a-f]{16}/").textContent()).toBe(hash1); // mesmo dado + mesma regra = mesmo hash
-  await page.locator("#ranking form").getByLabel("faixa etária").selectOption({ index: 1 });
-  await page.getByRole("button", { name: "aplicar" }).click();
+  await page.locator("#ranking form").getByLabel("idade").selectOption({ index: 1 });
+  await page.getByRole("button", { name: "filtrar" }).click();
   await expect(page).toHaveURL(/fe=/);
   // classe paralímpica é outro ranking
   await page.getByRole("link", { name: "paralímpico" }).click();
@@ -29,14 +29,14 @@ test("compare seu tempo: percentil determinístico", async ({ page }, info) => {
   await form.getByLabel("horas", { exact: true }).fill("3");
   await form.getByLabel("min", { exact: true }).fill("30");
   await form.getByLabel("seg", { exact: true }).fill("00");
-  await form.getByRole("button", { name: /comparar/ }).click();
-  await expect(page.getByText(/é mais rápido que [\d.,]+% das marcas/)).toBeVisible();
-  await expect(page.getByText(/não é o Brasil inteiro/)).toBeVisible();
+  await form.getByRole("button", { name: /ver meu lugar/ }).click();
+  await expect(page.getByText(/você chega na frente de [\d.,]+ em cada 100 corredores/)).toBeVisible();
+  await expect(page.getByText(/não com o brasil inteiro/)).toBeVisible();
 });
 
 test("página da prova: modalidades, filtro e sem número de peito público", async ({ page }) => {
   await page.goto(`${PROVA}?m=21K&s=M`);
-  await expect(page.getByRole("heading", { name: /resultados por modalidade/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /resultados por distância/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /resultado · 21K/ })).toBeVisible();
   await expect(page.locator("thead")).not.toContainText(/número|peito|bib/i);
   await page.getByLabel("Pesquisar na listagem").fill("silva");

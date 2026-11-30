@@ -8,8 +8,8 @@ import { BRAND } from "@/config/brand";
 import { Logo } from "@/components/ui/Logo";
 
 const NAV = [
-  { href: "/ranking", label: "Nosso Ranking" },
-  { href: "/eventos", label: "Nosso Circuito" },
+  { href: "/ranking", label: "Ranking" },
+  { href: "/eventos", label: "Calendário" },
   { href: "/movimento", label: "O movimento" },
 ];
 
@@ -51,7 +51,7 @@ export function Header({ signedIn }: { signedIn: boolean }) {
         <div className="col-span-2 col-start-3 flex items-center justify-end gap-2 md:col-span-4 md:col-start-5 lg:col-span-3 lg:col-start-10">
           <Link href={signedIn ? "/minha-conta" : "/entrar"} className="hidden px-3 py-2 text-sm font-medium md:inline">{signedIn ? "Minha conta" : "Entrar"}</Link>
           {!signedIn && (
-            <Link href="/cadastro" className={`hidden h-10 items-center px-4 text-sm font-bold md:inline-flex ${dark ? "bg-white text-black" : "bg-black text-white"}`}>Crie sua identidade</Link>
+            <Link href="/cadastro" className={`hidden h-10 items-center px-4 text-sm font-bold md:inline-flex ${dark ? "bg-white text-black" : "bg-black text-white"}`}>Quero minha carteirinha</Link>
           )}
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger className="flex h-10 items-center gap-2 px-2 text-sm font-bold lg:hidden" aria-label="Abrir menu">
@@ -99,7 +99,7 @@ function MobileMenu({ signedIn, onNavigate }: { signedIn: boolean; onNavigate: (
       </ol>
       {!signedIn && (
         <div className="px-[var(--margin)] pb-6">
-          <Link href="/cadastro" onClick={onNavigate} className="flex h-14 items-center justify-between bg-white px-5 font-bold text-black">Crie seu Pace ID gratuito <span className="size-2 bg-acid" /></Link>
+          <Link href="/cadastro" onClick={onNavigate} className="flex h-14 items-center justify-between bg-white px-5 font-bold text-black">Quero minha carteirinha grátis <span className="size-2 bg-acid" /></Link>
         </div>
       )}
     </Dialog.Content>

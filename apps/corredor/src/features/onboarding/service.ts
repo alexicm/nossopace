@@ -81,7 +81,7 @@ export async function saveIdentification(p: Profile, input: z.infer<typeof ident
   const d = await db();
   const [dup] = await d.query<{ profile_id: string }>(`select profile_id from private_identities where cpf_hmac = $1`, [cpfHmac]);
   if (dup && dup.profile_id !== p.id) {
-    return { ok: false, field: "cpf", error: "Este CPF já tem uma identidade. Entre com o e-mail usado no cadastro ou fale com o suporte." };
+    return { ok: false, field: "cpf", error: "Este CPF já tem uma carteirinha. Entre com o e-mail que você usou no cadastro." };
   }
   const name = p.full_name ?? "";
   const shown = displayName(input.sportName || name);
@@ -103,7 +103,7 @@ export async function saveIdentification(p: Profile, input: z.infer<typeof ident
     });
   } catch (e) {
     // Corrida entre duas contas com o mesmo CPF: a constraint unique resolve.
-    if (String(e).includes("cpf_hmac")) return { ok: false, field: "cpf", error: "Este CPF já tem uma identidade." };
+    if (String(e).includes("cpf_hmac")) return { ok: false, field: "cpf", error: "Este CPF já tem uma carteirinha." };
     throw e;
   }
   await advance(p.id, 3);

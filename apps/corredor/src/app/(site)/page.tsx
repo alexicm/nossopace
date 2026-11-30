@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { WhatIsIt } from "@/components/sections/WhatIsIt";
 import { CityTicker } from "@/components/sections/CityTicker";
 import { BrazilType } from "@/components/sections/BrazilType";
 import { Manifesto } from "@/components/sections/Manifesto";
@@ -19,6 +20,7 @@ export default async function Home() {
   return (
     <>
       <Hero />
+      <WhatIsIt />
       <CityTicker />
       <Manifesto />
       <BrazilType />

@@ -2,16 +2,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Soon } from "@/components/ui/Tag";
+import { CalendarDays, FolderOpen, House, IdCard, Lock, Medal, Search, type LucideIcon } from "lucide-react";
 
-const ITEMS: Array<{ href: string; label: string; soon?: boolean }> = [
-  { href: "/minha-conta", label: "Meu Corre" },
-  { href: "/minha-conta/identidade", label: "Meu Pace ID" },
-  { href: "/minha-conta/perfil", label: "Dados e privacidade" },
-  { href: "/minha-conta/arquivos", label: "Minha História" },
-  { href: "/minha-conta/resultados", label: "Encontrar resultados" },
-  { href: "/minha-conta/conquistas", label: "Meu Percurso" },
-  { href: "#", label: "Nosso Circuito", soon: true },
-  { href: "#", label: "Nosso Apoio", soon: true },
+// Nome simples + desenho. O nome de marca (Meu Corre, Meu Pace ID…) aparece dentro de cada página.
+const ITEMS: Array<{ href: string; label: string; icon: LucideIcon; soon?: boolean }> = [
+  { href: "/minha-conta", label: "Início", icon: House },
+  { href: "/minha-conta/identidade", label: "Minha carteirinha", icon: IdCard },
+  { href: "/minha-conta/resultados", label: "Achar minhas corridas", icon: Search },
+  { href: "/minha-conta/conquistas", label: "Minhas medalhas", icon: Medal },
+  { href: "/minha-conta/arquivos", label: "Meus documentos", icon: FolderOpen },
+  { href: "/minha-conta/perfil", label: "Meus dados", icon: Lock },
+  { href: "#", label: "Calendário", icon: CalendarDays, soon: true },
 ];
 
 export function AccountNav() {
@@ -24,9 +25,9 @@ export function AccountNav() {
           return (
             <li key={i.label} className="lg:border-b lg:border-black/10">
               {i.soon ? (
-                <span className="flex min-h-12 items-center gap-2 px-3 text-sm text-black/60 lg:px-0">{i.label} <Soon /></span>
+                <span className="flex min-h-12 items-center gap-2 px-3 text-sm text-black/60 lg:px-0"><i.icon aria-hidden size={20} />{i.label} <Soon /></span>
               ) : (
-                <Link href={i.href} aria-current={on ? "page" : undefined} className={`flex min-h-12 items-center px-3 text-sm font-bold lg:px-0 lg:text-base ${on ? "bg-black text-white lg:bg-transparent lg:text-black lg:underline lg:decoration-acid lg:decoration-4 lg:underline-offset-8" : ""}`}>{i.label}</Link>
+                <Link href={i.href} aria-current={on ? "page" : undefined} className={`flex min-h-12 items-center gap-3 px-3 text-sm font-bold lg:px-0 lg:text-base ${on ? "bg-black text-white lg:bg-transparent lg:text-black lg:underline lg:decoration-acid lg:decoration-4 lg:underline-offset-8" : ""}`}><i.icon aria-hidden size={22} strokeWidth={2} className="shrink-0" />{i.label}</Link>
               )}
             </li>
           );

@@ -41,8 +41,8 @@ async function quickSignup(page: Page, email: string, seed: number) {
   await page.getByRole("button", { name: /Pular por agora/ }).click();
   await page.getByRole("button", { name: "intermediário" }).click();
   await page.getByRole("button", { name: "Continuar" }).click();
-  await page.getByRole("button", { name: "Emitir minha identidade" }).click();
-  await expect(page.getByRole("heading", { name: /agora, seu corre tem identidade/ })).toBeVisible({ timeout: 15000 });
+  await page.getByRole("button", { name: "Gerar minha carteirinha" }).click();
+  await expect(page.getByRole("heading", { name: /pronto! sua carteirinha chegou/ })).toBeVisible({ timeout: 15000 });
 }
 
 test("reivindicar resultado → admin aprova → perfil validado com carimbos e marca", async ({ page, browser }, info) => {
@@ -51,20 +51,20 @@ test("reivindicar resultado → admin aprova → perfil validado com carimbos e 
   await quickSignup(page, `fixture.claim.${run}@exemplo.test`, run % 100000);
 
   await page.goto("/minha-conta");
-  await expect(page.getByText("ainda sem histórico?")).toBeVisible();
-  await expect(page.getByText(/1 de 14 carimbados/)).toBeVisible(); // só fundador
+  await expect(page.getByText("cadê suas corridas?")).toBeVisible();
+  await expect(page.getByText(/1 de 14 medalhas/)).toBeVisible(); // só fundador
 
   await page.goto("/minha-conta/resultados");
   await page.getByPlaceholder(/fixture/i).fill("silva");
-  await page.getByRole("button", { name: "Encontrar meus resultados" }).click();
-  await expect(page.getByText(/candidato\(s\)/)).toBeVisible();
+  await page.getByRole("button", { name: "Procurar" }).click();
+  await expect(page.getByText(/resultado\(s\) · atenção/)).toBeVisible();
   const first = page.locator("li").filter({ has: page.getByRole("button", { name: "é meu" }) }).first();
   const eventLine = await first.locator("p").nth(1).textContent();
   await first.getByRole("button", { name: "é meu" }).click();
-  await page.getByLabel("número de peito que você usou").fill("0");
-  await page.getByRole("button", { name: "Enviar para validação" }).click();
-  await expect(page.getByText(/não conferiu com a fonte/)).toBeVisible();
-  await expect(page.getByText("em análise").first()).toBeVisible();
+  await page.getByLabel("seu número de peito nessa corrida").fill("0");
+  await page.getByRole("button", { name: "Enviar para conferir" }).click();
+  await expect(page.getByText(/O número de peito não bateu/)).toBeVisible();
+  await expect(page.getByText("conferindo").first()).toBeVisible();
 
   // Admin aprova
   const ctx = await browser.newContext();
@@ -83,10 +83,10 @@ test("reivindicar resultado → admin aprova → perfil validado com carimbos e 
   await ctx.close();
 
   await page.goto("/minha-conta");
-  await expect(page.getByRole("heading", { name: "histórico." })).toBeVisible();
-  await expect(page.getByText("validado").first()).toBeVisible();
-  await expect(page.getByText(/[3-9] de 14 carimbados/)).toBeVisible(); // fundador + 1ª prova + distância (+ especiais se houver)
-  await expect(page.getByText(/1 marca validada/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "minhas corridas." })).toBeVisible();
+  await expect(page.getByText("conferido").first()).toBeVisible();
+  await expect(page.getByText(/[3-9] de 14 medalhas/)).toBeVisible(); // fundador + 1ª prova + distância (+ especiais se houver)
+  await expect(page.getByText(/1 melhor tempo conferido/)).toBeVisible();
   expect(eventLine).toBeTruthy();
   await page.waitForTimeout(1500); // carimbos "batem" no papel (animação curta)
   await page.screenshot({ path: "../../data/qa/perfil-validado.png", fullPage: true });

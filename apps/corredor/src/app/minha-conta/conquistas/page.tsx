@@ -14,11 +14,11 @@ export default async function Conquistas() {
       <ProfileTabs active="conquistas" />
       <div className="mt-8 grid gap-10 xl:grid-cols-[1fr_340px]">
         <section aria-labelledby="pass-full" className="grain grain-light bg-paper p-6">
-          <h2 id="pass-full" className="t-h2">meu percurso.</h2>
-          <p className="mt-2 max-w-xl font-serif text-black/80">Cada carimbo tem uma regra pública. Só resultados validados na sua identidade contam: nada de autodeclaração.</p>
+          <h2 id="pass-full" className="t-h2">minhas medalhas.</h2>
+          <p className="mt-2 max-w-xl font-serif text-black/80">Cada medalha tem uma regra, igual para todo mundo. Só valem corridas conferidas pela nossa equipe.</p>
           <div className="mt-6"><Passport badges={p.badges} /></div>
         </section>
-        <aside><h2 className="text-2xl font-black italic">minhas marcas.</h2><div className="mt-4"><BestMarks marks={p.marks} /></div></aside>
+        <aside><h2 className="text-2xl font-black italic">meus melhores tempos.</h2><div className="mt-4"><BestMarks marks={p.marks} /></div></aside>
       </div>
     </div>
   );

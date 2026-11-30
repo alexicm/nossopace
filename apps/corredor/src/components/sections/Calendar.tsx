@@ -7,7 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Soon } from "@/components/ui/Tag";
 import { REGIONS } from "@/features/territory/brazil-map";
 
-const FILTERS = ["Estado", "Cidade", "Distância", "Período", "Credenciamento"];
+const FILTERS = ["Estado", "Cidade", "Distância", "Período", "Parceiras"];
 
 /**
  * 06 · Calendário. Ainda sem base de eventos publicada: apresenta a funcionalidade, sem inventar datas.
@@ -29,11 +29,11 @@ export function Calendar() {
     <section ref={root} aria-labelledby="calendar-title" className="bg-offwhite">
       <div data-pinwrap className="flex min-h-[100svh] flex-col justify-center overflow-hidden py-24">
         <div className="grid-ed">
-          <p className="t-label col-span-full mb-6 flex items-center gap-3"><span className="t-num">05</span><span className="h-px w-10 bg-black" />um país em movimento</p>
+          <p className="t-label col-span-full mb-6 flex items-center gap-3"><span className="t-num">05</span><span className="h-px w-10 bg-black" />calendário de corridas</p>
           <TextReveal as="h2" className="t-display col-span-full lg:col-span-8"><span id="calendar-title">nosso circuito.</span></TextReveal>
           <div className="col-span-full mt-6 flex flex-wrap items-center gap-2">
             {FILTERS.map((f) => <span key={f} className="border border-black/30 px-3 py-1.5 text-sm text-black/75">{f}</span>)}
-            <Soon label="filtros na abertura do calendário" />
+            <Soon label="filtros em breve" />
           </div>
         </div>
         <div className="no-scrollbar mt-12 overflow-x-auto lg:overflow-visible">
@@ -43,15 +43,15 @@ export function Calendar() {
                 <div className="flex items-start justify-between"><span className="t-label t-num">{String(i + 1).padStart(2, "0")} / 05</span><Soon /></div>
                 <div>
                   <p className="t-h1">{r.toLowerCase()}.</p>
-                  <p className="mt-4 font-serif text-lg text-black/70">Provas da região com data, cidade e distâncias, diferenciando eventos apenas listados dos credenciados pelo programa.</p>
+                  <p className="mt-4 font-serif text-lg text-black/70">Corridas da região com data, cidade e distância, tudo num lugar só.</p>
                 </div>
-                <p className="text-xs text-black/75">Nenhuma data é exibida antes de ser confirmada pela organização.</p>
+                <p className="text-xs text-black/75">Só mostramos a data depois que a organização confirma.</p>
               </li>
             ))}
             <li className="flex h-[52vh] min-h-[340px] w-[78vw] flex-col justify-end bg-black p-6 text-white md:w-[44vw] lg:w-[30vw]">
               <p className="t-h2">organiza provas?</p>
               <p className="mt-3 font-serif text-white/70">Queremos o seu evento no calendário nacional.</p>
-              <div className="mt-6"><ButtonLink href="/eventos" variant="white">Explorar eventos</ButtonLink></div>
+              <div className="mt-6"><ButtonLink href="/eventos" variant="white">Ver o guia de corridas</ButtonLink></div>
             </li>
           </ul>
         </div>

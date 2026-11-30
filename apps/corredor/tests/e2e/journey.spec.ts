@@ -39,38 +39,38 @@ test("jornada completa: cadastro → emissão → área pessoal → QR", async (
   await page.locator("label[for=adult]").click();
   await page.getByRole("button", { name: "Continuar" }).click();
 
-  await expect(page.getByRole("heading", { name: "sua identificação." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "seus dados." })).toBeVisible();
   await page.getByLabel("CPF").fill("111.111.111-11");
   await page.getByLabel("data de nascimento").fill("1990-05-10");
   await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByText(/CPF inválido/)).toBeVisible();
   await page.getByLabel("CPF").fill(cpf);
-  await page.getByLabel("nome esportivo (opcional)").fill("Fixture Teste");
+  await page.getByLabel("nome na carteirinha (se quiser outro)").fill("Fixture Teste");
   await page.getByRole("button", { name: "Continuar" }).click();
 
-  await expect(page.getByRole("heading", { name: "de onde você corre." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "onde você corre." })).toBeVisible();
   await page.getByLabel("CEP").fill("00000-000");
   await expect(page.getByText(/CEP não encontrado|não respondeu/)).toBeVisible({ timeout: 15000 });
   await page.getByLabel("CEP").fill("70040-010");
   await expect(page.getByText(/brasília · df/i)).toBeVisible({ timeout: 15000 });
   await page.getByRole("button", { name: "Continuar" }).click();
 
-  await expect(page.getByRole("heading", { name: "sua fotografia." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "sua foto." })).toBeVisible();
   await page.locator("input[type=file]").first().setInputFiles(resolve(process.cwd(), "tests/fixtures/foto-teste.png"));
   await page.getByRole("button", { name: "usar esta foto" }).click();
 
-  await expect(page.getByRole("heading", { name: "seu perfil esportivo." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "como você corre." })).toBeVisible();
   await page.getByRole("button", { name: "10 km" }).click();
   await page.getByRole("button", { name: "21 km" }).click();
   await page.getByRole("button", { name: "intermediário" }).click();
   await page.getByRole("button", { name: "Continuar" }).click();
 
-  await expect(page.getByRole("heading", { name: "emissão." })).toBeVisible();
-  await page.getByRole("button", { name: "Emitir minha identidade" }).click();
-  await expect(page.getByRole("heading", { name: /agora, seu corre tem identidade/ })).toBeVisible({ timeout: 15000 });
-  const card = page.getByRole("img", { name: /identidade esportiva de Fixture Teste, registro/ });
+  await expect(page.getByRole("heading", { name: "sua carteirinha." })).toBeVisible();
+  await page.getByRole("button", { name: "Gerar minha carteirinha" }).click();
+  await expect(page.getByRole("heading", { name: /pronto! sua carteirinha chegou/ })).toBeVisible({ timeout: 15000 });
+  const card = page.getByRole("img", { name: /carteirinha de corredor de Fixture Teste, número/ });
   await expect(card).toBeVisible();
-  const reg = (await card.getAttribute("aria-label"))!.match(/registro (\d{2}-\d{6}-\d)/)![1]!;
+  const reg = (await card.getAttribute("aria-label"))!.match(/número (\d{2}-\d{6}-\d)/)![1]!;
   await page.screenshot({ path: "../../data/qa/emissao-desktop.png" });
 
   const png = await page.request.get("/api/identity/card?format=png");
@@ -79,11 +79,11 @@ test("jornada completa: cadastro → emissão → área pessoal → QR", async (
   const pdf = await page.request.get("/api/identity/card?format=pdf");
   expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
 
-  await page.getByRole("link", { name: "Visualizar minha identidade" }).click();
-  await expect(page.getByRole("heading", { name: "meu pace id." })).toBeVisible();
-  const verifyHref = await page.getByRole("link", { name: "abrir página de verificação" }).getAttribute("href");
+  await page.getByRole("link", { name: "Ver minha carteirinha" }).click();
+  await expect(page.getByRole("heading", { name: "minha carteirinha." })).toBeVisible();
+  const verifyHref = await page.getByRole("link", { name: "ver como os outros conferem" }).getAttribute("href");
   await page.goto(verifyHref!);
-  await expect(page.getByText("pace id autêntico")).toBeVisible();
+  await expect(page.getByText("carteirinha verdadeira ✓")).toBeVisible();
   await expect(page.getByText(reg)).toBeVisible();
   await expect(page.locator("body")).not.toContainText(cpf);
 
@@ -97,10 +97,10 @@ test("jornada completa: cadastro → emissão → área pessoal → QR", async (
 
   // Rotação do QR revoga o anterior
   await page.goto("/minha-conta/perfil");
-  await page.getByRole("button", { name: "Gerar novo QR de verificação" }).click();
+  await page.getByRole("button", { name: /Gerar um QR novo/ }).click();
   await expect(page.getByText(/O anterior não funciona mais/)).toBeVisible();
   await page.goto(verifyHref!);
-  await expect(page.getByText("não encontrada ou revogada")).toBeVisible();
+  await expect(page.getByText("carteirinha não encontrada")).toBeVisible();
 });
 
 test("CPF duplicado em outra conta é recusado", async ({ page }, info) => {
@@ -112,7 +112,7 @@ test("CPF duplicado em outra conta é recusado", async ({ page }, info) => {
   await page.getByLabel("CPF").fill(cpf);
   await page.getByLabel("data de nascimento").fill("1985-01-01");
   await page.getByRole("button", { name: "Continuar" }).click();
-  await expect(page.getByText(/já tem uma identidade/)).toBeVisible();
+  await expect(page.getByText(/já tem uma carteirinha/)).toBeVisible();
 });
 
 test("menor de 18 anos não conclui nesta fase", async ({ page }, info) => {

@@ -81,7 +81,7 @@ export function Issuance({ id }: { id: IssuedIdentity }) {
     const res = await fetch("/api/identity/card?format=png&variant=social&inline=1");
     const blob = await res.blob();
     const file = new File([blob], `identidade-${id.registrationNumber}.png`, { type: "image/png" });
-    const text = `agora, meu corre tem identidade. crie a sua: ${BRAND.domain}`;
+    const text = `fiz minha carteirinha de corredor no Nosso Pace. faça a sua, é grátis: ${BRAND.domain}`;
     if (navigator.canShare?.({ files: [file] })) {
       await navigator.share({ files: [file], text }).catch(() => {});
     } else {
@@ -109,16 +109,16 @@ export function Issuance({ id }: { id: IssuedIdentity }) {
             data={{ name: id.name, place, registrationNumber: id.registrationNumber, issuedAt: new Date(id.issuedAt).toLocaleDateString("pt-BR"), entryYear: id.entryYear, founderNumber: id.founderNumber, status: "ATIVA", photoUrl, qrSvg: qr }}
           />
         </div>
-        <h1 data-issued-title className="t-display mt-12">agora, seu corre tem identidade.</h1>
-        {id.founderNumber && <p className="mt-4 font-serif text-lg text-white/75">Você é o membro fundador nº {id.founderNumber.toLocaleString("pt-BR")} dos primeiros 10 mil.</p>}
+        <h1 data-issued-title className="t-display mt-12">pronto! sua carteirinha chegou.</h1>
+        {id.founderNumber && <p className="mt-4 font-serif text-lg text-white/75">Você é o fundador nº {id.founderNumber.toLocaleString("pt-BR")}: está entre os 10 mil primeiros.</p>}
         <div data-actions className="mt-10 grid gap-3 sm:grid-cols-2">
-          <Link href="/minha-conta/identidade" className="flex h-14 items-center justify-between bg-white px-5 font-black text-black">Visualizar minha identidade <span className="size-2 bg-acid" /></Link>
-          <a href="/api/identity/card?format=png" className="flex h-14 items-center justify-between border border-white/40 px-5 font-bold">Salvar carteirinha (PNG) <span aria-hidden>↓</span></a>
-          <button onClick={share} className="flex h-14 items-center justify-between border border-white/40 px-5 text-left font-bold">Compartilhar minha conquista <span aria-hidden>↗</span></button>
-          <Link href="/minha-conta" className="flex h-14 items-center justify-between border border-white/40 px-5 font-bold">Acessar minha área pessoal <span aria-hidden>→</span></Link>
+          <Link href="/minha-conta/identidade" className="flex h-14 items-center justify-between bg-white px-5 font-black text-black">Ver minha carteirinha <span className="size-2 bg-acid" /></Link>
+          <a href="/api/identity/card?format=png" className="flex h-14 items-center justify-between border border-white/40 px-5 font-bold">Salvar no celular <span aria-hidden>↓</span></a>
+          <button onClick={share} className="flex h-14 items-center justify-between border border-white/40 px-5 text-left font-bold">Mostrar para os amigos <span aria-hidden>↗</span></button>
+          <Link href="/minha-conta" className="flex h-14 items-center justify-between border border-white/40 px-5 font-bold">Ir para minha área <span aria-hidden>→</span></Link>
         </div>
         <p aria-live="polite" className="mt-4 text-sm text-acid">{shareMsg}</p>
-        <p className="mt-6 text-xs text-white/60">A imagem compartilhável não contém CPF, data de nascimento nem e-mail.</p>
+        <p className="mt-6 text-xs text-white/60">A imagem para postar não mostra CPF, data de nascimento nem e-mail.</p>
       </div>
     </div>
   );

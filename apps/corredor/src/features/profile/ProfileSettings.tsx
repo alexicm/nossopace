@@ -50,16 +50,16 @@ export function ProfileSettings({ athleteId, hasPhoto, slug, prefs, sport, email
         <h2 id="privacy-h" className="text-xl font-black italic">privacidade</h2>
         <p className="mt-2 text-sm text-mute">CPF, data de nascimento e e-mail nunca são públicos.</p>
         <div className="mt-4">
-          <Row k="public_profile" label="Perfil público" hint={`Página em /atleta/${slug} com nome, número e o que você autorizar abaixo.`} />
-          <Row k="show_photo" label="Mostrar fotografia" hint="No perfil público e na verificação do QR." disabled={!p.public_profile} />
+          <Row k="public_profile" label="Perfil aberto para todos" hint="Uma página sua com nome, número e só o que você deixar abaixo." />
+          <Row k="show_photo" label="Mostrar minha foto" hint="No seu perfil e quando alguém conferir a carteirinha." disabled={!p.public_profile} />
           <Row k="show_city" label="Mostrar cidade e estado" hint="Na carteirinha, no perfil e na verificação." />
-          <Row k="indexable" label="Aparecer em buscadores (Google)" hint="Só vale com perfil público." disabled={!p.public_profile} />
-          <Row k="marketing_opt_in" label="Receber novidades por e-mail" hint="Comunicações operacionais continuam chegando." />
+          <Row k="indexable" label="Aparecer no Google" hint="Só vale com o perfil aberto." disabled={!p.public_profile} />
+          <Row k="marketing_opt_in" label="Receber novidades por e-mail" hint="Avisos importantes da sua conta continuam chegando." />
         </div>
         <button onClick={async () => { const r = await savePrivacyAction(p); setMsg(r.ok ? "Preferências salvas." : r.error); router.refresh(); }} className="mt-6 h-12 bg-black px-5 text-sm font-bold text-white">Salvar preferências</button>
         {p.public_profile && <Link href={`/atleta/${slug}`} className="ml-4 text-sm underline">ver perfil público</Link>}
         <div className="mt-12 space-y-3 border-t border-black/10 pt-6 text-sm">
-          <button onClick={async () => { await rotateTokenAction(); setMsg("Novo QR gerado. O anterior não funciona mais."); router.refresh(); }} className="block underline">Gerar novo QR de verificação</button>
+          <button onClick={async () => { await rotateTokenAction(); setMsg("Novo QR gerado. O anterior não funciona mais."); router.refresh(); }} className="block underline">Gerar um QR novo (o antigo para de funcionar)</button>
           <button onClick={async () => { if (confirm("Pedir a exclusão da sua conta e dos seus dados? A equipe confirma por e-mail.")) { await requestDeletionAction(); setMsg("Pedido de exclusão registrado."); } }} className="block text-pink underline">Pedir exclusão da conta</button>
         </div>
         <p aria-live="polite" className="mt-4 text-sm font-bold">{msg}</p>

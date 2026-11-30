@@ -88,10 +88,10 @@ export async function renderCard(id: IssuedIdentity, variant: CardVariant): Prom
         <span style={{ fontWeight: 700 }}>nossopace. · {BRAND.hashtag}</span>
         <span style={{ color: "#FF025A", fontWeight: 700 }}>●</span>
       </div>
-      <div style={{ display: "flex", fontSize: 128, fontWeight: 900, fontStyle: "italic", letterSpacing: -6, lineHeight: 0.9, marginTop: 40 }}>o pace é meu. o movimento é nosso.</div>
+      <div style={{ display: "flex", fontSize: 128, fontWeight: 900, fontStyle: "italic", letterSpacing: -6, lineHeight: 0.9, marginTop: 40 }}>o pace é seu. o movimento é nosso.</div>
       <div style={{ display: "flex", marginTop: 60, transform: "rotate(-3deg)" }}>{card(1012, 638)}</div>
       <div style={{ display: "flex", marginTop: "auto", justifyContent: "space-between", fontSize: 24 }}>
-        <span>crie seu Pace ID: {BRAND.domain.replace(/^https?:\/\//, "")}</span>
+        <span>faça sua carteirinha grátis: {BRAND.domain.replace(/^https?:\/\//, "")}</span>
         <span style={{ background: "#B8F705", padding: "2px 10px", fontWeight: 700 }}>gratuito</span>
       </div>
     </div>,

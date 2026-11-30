@@ -26,7 +26,7 @@ export const IdentityCard = forwardRef<HTMLDivElement, { data: CardData; side?: 
         ref={ref}
         className={`relative aspect-[1.586/1] w-full select-none overflow-hidden bg-black text-white [container-type:inline-size] ${className}`}
         role="img"
-        aria-label={`${illustrative ? "Exemplo ilustrativo de " : ""}identidade esportiva de ${data.name}, registro ${data.registrationNumber}${data.place ? `, ${data.place}` : ""}`}
+        aria-label={`${illustrative ? "Exemplo de " : ""}carteirinha de corredor de ${data.name}, número ${data.registrationNumber}${data.place ? `, ${data.place}` : ""}`}
       >
         {side === "front" ? <Front data={data} illustrative={illustrative} /> : <Back data={data} />}
       </div>
@@ -94,8 +94,8 @@ function Back({ data }: { data: CardData }) {
       </div>
       <div className="grid grid-cols-3 gap-[2cqi] border-t border-white/15 pt-[2cqi] text-[1.5cqi] text-white/70">
         <div><p className="uppercase tracking-[0.18em] text-white/60">registro</p><p className="t-num mt-[0.6cqi] text-[2.4cqi] font-bold text-white">{data.registrationNumber}</p></div>
-        <div><p className="uppercase tracking-[0.18em] text-white/60">verificação</p><p className="mt-[0.6cqi]">Escaneie o QR da frente. A página mostra só dados públicos autorizados.</p></div>
-        <div><p className="uppercase tracking-[0.18em] text-white/60">natureza</p><p className="mt-[0.6cqi]">{BRAND.credentialDisclaimer}</p></div>
+        <div><p className="uppercase tracking-[0.18em] text-white/60">verificação</p><p className="mt-[0.6cqi]">Aponte a câmera do celular para o QR da frente para conferir.</p></div>
+        <div><p className="uppercase tracking-[0.18em] text-white/60">o que é</p><p className="mt-[0.6cqi]">{BRAND.credentialDisclaimer}</p></div>
       </div>
     </div>
   );

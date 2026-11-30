@@ -8,7 +8,7 @@ import { Strip } from "@/components/paper/Paper";
 
 export const dynamic = "force-dynamic";
 
-const STATUS: Record<string, string> = { APPROVED: "validado", PENDING: "em análise", EVIDENCE_REQUESTED: "falta evidência", REJECTED: "não aprovado" };
+const STATUS: Record<string, string> = { APPROVED: "conferido ✓", PENDING: "conferindo", EVIDENCE_REQUESTED: "falta comprovante", REJECTED: "não aprovado" };
 
 export default async function Perfil() {
   const p = await loadProfile();
@@ -24,12 +24,12 @@ export default async function Perfil() {
         <div className="space-y-8">
           {approved.length === 0 && others.length === 0 ? (
             <div className="grid gap-4 md:grid-cols-2">
-              <EmptyCard title="ainda sem histórico?" text="Seus resultados oficiais podem já estar na base. Encontre, confirme com o número de peito e valide." href="/minha-conta/resultados" cta="Encontrar meus resultados" tone="bg-sun" />
-              <EmptyCard title="guarde suas conquistas." text="Certificados, números de peito e comprovantes no seu arquivo privado. Também servem de evidência." href="/minha-conta/arquivos" cta="Abrir meu arquivo" tone="bg-paper" />
+              <EmptyCard title="cadê suas corridas?" text="Seus tempos podem já estar aqui. Procure seu nome, informe o número de peito e a gente confere." href="/minha-conta/resultados" cta="Achar minhas corridas" tone="bg-sun" />
+              <EmptyCard title="guarde suas conquistas." text="Fotos de certificados, números de peito e inscrições. Só você vê. Também servem de prova." href="/minha-conta/arquivos" cta="Abrir meus documentos" tone="bg-paper" />
             </div>
           ) : (
             <section aria-labelledby="hist">
-              <div className="flex items-baseline justify-between"><h2 id="hist" className="t-h2">histórico.</h2><Link href="/minha-conta/resultados" className="text-sm font-bold underline">encontrar mais</Link></div>
+              <div className="flex items-baseline justify-between"><h2 id="hist" className="t-h2">minhas corridas.</h2><Link href="/minha-conta/resultados" className="text-sm font-bold underline">achar mais</Link></div>
               <ol className="mt-4 divide-y divide-black/10 border-y border-black/10">
                 {[...approved, ...others].map((c) => (
                   <li key={c.resultId} className="grid grid-cols-[auto_1fr_auto] items-center gap-4 py-4">
@@ -42,21 +42,21 @@ export default async function Perfil() {
             </section>
           )}
           <div className="grid gap-4 md:grid-cols-2">
-            <EmptyCard title="próxima prova?" text="O calendário nacional abre com provas confirmadas pelas organizações." cta="Em breve" tone="bg-white border border-black" />
-            <EmptyCard title="desafios." text="Metas pessoais com regras públicas, como completar as quatro distâncias no ano." cta="Em breve" tone="bg-white border border-black" />
+            <EmptyCard title="próxima prova?" text="Em breve: o calendário com as corridas perto de você." cta="Em breve" tone="bg-white border border-black" />
+            <EmptyCard title="metas." text="Em breve: desafios como correr 5, 10, 21 e 42 km no mesmo ano." cta="Em breve" tone="bg-white border border-black" />
           </div>
-          <p className="text-xs text-black/70">Convite pessoal: <span className="font-mono">/cadastro?convite={p.profile.invite_code}</span> · sem recompensas ou vantagens.</p>
+          <p className="text-xs text-black/70">Seu código de convite para chamar amigos: <span className="font-mono font-bold">{p.profile.invite_code}</span></p>
         </div>
         <aside className="space-y-10">
           <section aria-labelledby="pass" className="border-2 border-black bg-paper p-5">
-            <p className="t-label">conquistas</p>
-            <h2 id="pass" className="text-2xl font-black italic">meu percurso.</h2>
+            <p className="t-label">meu percurso</p>
+            <h2 id="pass" className="text-2xl font-black italic">minhas medalhas.</h2>
             <div className="mt-4"><Passport badges={p.badges} compact /></div>
-            <Link href="/minha-conta/conquistas" className="mt-4 inline-block text-sm font-bold underline">ver regras de cada carimbo</Link>
+            <Link href="/minha-conta/conquistas" className="mt-4 inline-block text-sm font-bold underline">como ganhar cada medalha</Link>
           </section>
           <section aria-labelledby="marks" className="border-2 border-black p-5">
-            <p className="t-label">performance</p>
-            <h2 id="marks" className="text-2xl font-black italic">minhas marcas.</h2>
+            <p className="t-label">minhas marcas</p>
+            <h2 id="marks" className="text-2xl font-black italic">meus melhores tempos.</h2>
             <div className="mt-4"><BestMarks marks={p.marks} /></div>
           </section>
         </aside>

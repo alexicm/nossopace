@@ -24,7 +24,7 @@ export function SignIn() {
       </div>
       <div className="flex flex-col justify-center p-[var(--margin)]">
         <h1 className="t-h1">entrar.</h1>
-        <p className="t-lead mt-4 text-white/70">Sem senha: enviamos um código para o seu e-mail. Também serve para recuperar o acesso.</p>
+        <p className="t-lead mt-4 text-white/70">Não precisa de senha: mandamos um código para o seu e-mail.</p>
         <form className="mt-10 max-w-md space-y-8" noValidate onSubmit={async (e) => {
           e.preventDefault(); setBusy(true); setErr(null);
           if (!sent) { const r = await requestCodeAction(email); setBusy(false); if (!r.ok) return setErr(r.error); setSent(true); setDev(r.data?.devCode); return; }
@@ -36,12 +36,12 @@ export function SignIn() {
             <Field label="e-mail" name="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} error={err ?? undefined} />
           ) : (
             <>
-              {dev && <p role="status" className="border border-acid/50 p-3 text-sm text-acid">Modo demonstração: o código é <strong className="t-num">{dev}</strong>.</p>}
+              {dev && <p role="status" className="border border-acid/50 p-3 text-sm text-acid">Demonstração: o seu código é <strong className="t-num">{dev}</strong>.</p>}
               <Field label={`código enviado para ${email}`} name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} error={err ?? undefined} />
             </>
           )}
           <Primary loading={busy}>{sent ? "Entrar" : "Receber código"}</Primary>
-          <p className="text-sm text-white/50">Ainda não tem identidade? <Link href="/cadastro" className="underline">Criar gratuitamente</Link></p>
+          <p className="text-sm text-white/50">Ainda não tem carteirinha? <Link href="/cadastro" className="underline">Fazer a minha, grátis</Link></p>
         </form>
       </div>
     </div>

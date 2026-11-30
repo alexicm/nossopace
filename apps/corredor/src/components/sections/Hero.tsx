@@ -127,8 +127,11 @@ export function Hero() {
                 </span>
               ))}
             </h1>
-            <div data-intro-copy className="mt-10">
-              <Magnetic><ButtonLink href="/cadastro" variant="white" data-cta="hero-primary">Crie seu Pace ID gratuito</ButtonLink></Magnetic>
+            <p data-intro-copy className="mt-8 inline-block bg-black px-3 py-2 text-[clamp(1.05rem,1.6vw,1.35rem)] font-bold leading-snug text-white">
+              A carteirinha digital de quem corre no Brasil. <span className="text-acid">Grátis.</span>
+            </p>
+            <div data-intro-copy className="mt-5">
+              <Magnetic><ButtonLink href="/cadastro" variant="white" data-cta="hero-primary">Quero minha carteirinha</ButtonLink></Magnetic>
             </div>
           </div>
         </div>
@@ -145,7 +148,7 @@ export function Hero() {
         {/* Estado 04 · propósito (desktop) */}
         <div data-purpose aria-hidden className="pointer-events-none invisible absolute inset-x-0 top-1/2 z-30 hidden -translate-y-1/2 justify-center lg:flex">
           <span className="paper-cut bg-paper px-8 py-4 text-[clamp(3rem,6vw,6.5rem)] font-black italic lowercase leading-[0.9] tracking-[-0.04em] text-black shadow-[8px_10px_0_rgba(0,0,0,.3)]">
-            cada pace<br />conta.
+            cada passo<br />conta.
           </span>
         </div>
 
@@ -156,18 +159,20 @@ export function Hero() {
             <p className="absolute left-[37%] top-7 text-4xl font-black italic">seu nome.</p>
             <p className="absolute left-[37%] top-[30%] font-serif text-white/80">sua cidade · UF</p>
             <p className="t-num absolute bottom-10 left-[37%] text-4xl font-black text-acid">26-000000-0</p>
-            <p className="absolute bottom-3 left-7 font-mono text-[10px] text-white/70">composição ilustrativa</p>
+            <p className="absolute bottom-3 left-7 font-mono text-[10px] text-white/70">exemplo</p>
             <div data-proto-stamp className="absolute left-[12%] top-[38%] w-[52%]"><Postmark year={2027} /></div>
           </div>
         </div>
       </div>
 
       {/* Texto completo para leitores de tela (no desktop ele aparece só na rolagem) */}
-      <p className="sr-only">Uma identidade para cada corredor. Uma nova história para a corrida brasileira. Seu Pace ID gratuito: identidade esportiva, resultados validados e novas oportunidades para chegar mais longe. O nascimento de um movimento nacional, janeiro de 2027.</p>
+      <p className="sr-only">Nosso Pace é a carteirinha digital de quem corre no Brasil. É grátis. Uma carteirinha para cada corredor, seus tempos guardados e seu lugar no ranking do Brasil. Lançamento nacional em janeiro de 2027.</p>
 
       {/* Mobile/tablet: o resto da mensagem como bloco próprio */}
-      <div className="grain grid-ed bg-black py-16 text-white lg:hidden">
-        <div className="col-span-full"><RestMessage /></div>
+      <div className="lg:hidden">
+        <div className="grain grid-ed bg-black py-16 text-white">
+          <div className="col-span-full"><RestMessage /></div>
+        </div>
       </div>
     </section>
   );
@@ -177,13 +182,13 @@ function RestMessage() {
   return (
     <div aria-hidden>
       <div className="flex flex-col items-start gap-2">
-        <span data-strip><Strip rotate={-2} tone="white" className="text-[clamp(1.3rem,2.2vw,2rem)]">uma identidade para cada corredor.</Strip></span>
-        <span data-strip className="pl-6"><Strip rotate={1.5} tone="white" className="text-[clamp(1.3rem,2.2vw,2rem)]">uma nova história para</Strip></span>
-        <span data-strip className="pl-2"><Strip rotate={-1} tone="white" className="text-[clamp(1.3rem,2.2vw,2rem)]">a corrida brasileira.</Strip></span>
+        <span data-strip><Strip rotate={-2} tone="white" className="text-[clamp(1.3rem,2.2vw,2rem)]">uma carteirinha para cada corredor.</Strip></span>
+        <span data-strip className="pl-6"><Strip rotate={1.5} tone="white" className="text-[clamp(1.3rem,2.2vw,2rem)]">seus tempos guardados.</Strip></span>
+        <span data-strip className="pl-2"><Strip rotate={-1} tone="white" className="text-[clamp(1.3rem,2.2vw,2rem)]">seu lugar no ranking do brasil.</Strip></span>
       </div>
       <div data-rest-copy className="mt-8 max-w-lg">
-        <p className="font-serif text-xl leading-snug text-white">Seu Pace ID gratuito: identidade esportiva, resultados validados e novas oportunidades para chegar mais longe.</p>
-        <p className="mt-4 font-mono text-xs uppercase tracking-wider text-white/80">nosso pace · powered by RUNZ · o nascimento de um movimento nacional · janeiro de 2027</p>
+        <p className="font-serif text-xl leading-snug text-white">Grátis. Com seu nome, sua cidade e um número só seu. Suas corridas, seus tempos e suas medalhas num lugar só.</p>
+        <p className="mt-4 font-mono text-xs uppercase tracking-wider text-white/80">nosso pace · lançamento nacional em janeiro de 2027</p>
       </div>
     </div>
   );

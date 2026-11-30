@@ -72,7 +72,7 @@ export function Territory() {
             <input id="cep" inputMode="numeric" autoComplete="postal-code" maxLength={9} value={cep}
               onChange={(e) => setCep(e.target.value.replace(/\D/g, "").replace(/^(\d{5})(\d)/, "$1-$2").slice(0, 9))}
               placeholder="00000-000" className="t-num h-16 min-w-0 flex-1 bg-transparent text-3xl font-black italic outline-none placeholder:text-black/20" />
-            <button className="px-4 text-sm font-bold" disabled={state.status === "loading"}>{state.status === "loading" ? "buscando…" : "localizar →"}</button>
+            <button className="px-4 text-sm font-bold" disabled={state.status === "loading"}>{state.status === "loading" ? "buscando…" : "ver no mapa →"}</button>
           </form>
           <p id="cep-help" className="mt-3 text-xs text-mute">Usamos só cidade, estado e região. Não guardamos endereço e o seu CEP nunca aparece no mapa.</p>
           <div aria-live="polite" className="mt-8 min-h-40">
@@ -84,7 +84,7 @@ export function Territory() {
                   <div><dt className="t-label text-mute">cidade</dt><dd className="font-bold">{state.t.city}</dd></div>
                   <div><dt className="t-label text-mute">estado</dt><dd className="font-bold">{state.t.ufName} · {state.t.uf}</dd></div>
                   <div><dt className="t-label text-mute">região</dt><dd className="font-bold">{state.t.region}</dd></div>
-                  <div><dt className="t-label text-mute">código IBGE</dt><dd className="t-num font-bold">{state.t.ibge ?? "—"}</dd></div>
+                  <div><dt className="t-label text-mute">código da cidade</dt><dd className="t-num font-bold">{state.t.ibge ?? "—"}</dd></div>
                 </dl>
                 <div className="mt-6"><ButtonLink href="/cadastro?origem=mapa">Começar meu cadastro daqui</ButtonLink></div>
               </div>
@@ -115,7 +115,7 @@ export function Territory() {
             <path data-connect d="" stroke="#FF025A" strokeWidth={4} strokeDasharray="14 8" fill="none" vectorEffect="non-scaling-stroke" />
             <circle data-pin r={0} fill="#FF025A" />
           </svg>
-          <p className="mt-3 text-xs text-mute">Malha territorial: IBGE. Indicadores de corredores por região aparecerão quando houver dados reais e agregados suficientes.</p>
+          <p className="mt-3 text-xs text-mute">Mapa do IBGE. A quantidade de corredores por região aparece aqui quando tivermos números suficientes.</p>
         </div>
       </div>
     </section>

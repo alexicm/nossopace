@@ -38,7 +38,7 @@ export default async function Atleta({ params }: { params: Promise<{ slug: strin
           <div><dt className="t-label text-mute">desde</dt><dd className="mt-1 text-2xl font-black">{String(r.entry_year)}</dd></div>
           <div className="col-span-2"><dt className="t-label text-mute">distâncias</dt><dd className="mt-1 font-bold">{(r.distances as string[] | null)?.join(" · ") || "—"}</dd></div>
         </dl>
-        <p className="mt-10 border border-dashed border-black/30 p-6 font-serif text-black/60">Resultados e recordes pessoais aparecem aqui quando forem reivindicados e validados.</p>
+        <p className="mt-10 border border-dashed border-black/30 p-6 font-serif text-black/60">As corridas e os melhores tempos aparecem aqui depois de conferidos.</p>
       </div>
       <div className="col-span-full lg:col-span-5 lg:col-start-8">
         <IdentityCard data={{ name: String(r.display_name), place, registrationNumber: String(r.registration_number), issuedAt: null, entryYear: Number(r.entry_year), founderNumber: (r.founder_number as number) ?? null, status: "ATIVA", photoUrl: r.has_photo && r.show_photo ? `/api/photo/${r.id}` : null, qrSvg: null }} />

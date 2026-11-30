@@ -218,7 +218,7 @@ export async function top100Events(def: DistanceDef, sex: "F" | "M", year: numbe
   return {
     events: [...by.values()].sort((a, b) => b.count - a.count),
     topCount: top.length,
-    percentiles: [{ l: "top 10", v: t.length >= 10 ? Math.round(t[9]! / 1000 / km) : null }, { l: "top 5%", v: pace(0.05) }, { l: "top 10%", v: pace(0.1) }, { l: "mediana", v: pace(0.5) }],
+    percentiles: [{ l: "10º colocado", v: t.length >= 10 ? Math.round(t[9]! / 1000 / km) : null }, { l: "5% mais rápidos", v: pace(0.05) }, { l: "10% mais rápidos", v: pace(0.1) }, { l: "tempo do meio", v: pace(0.5) }],
     population: t.length,
   };
 }

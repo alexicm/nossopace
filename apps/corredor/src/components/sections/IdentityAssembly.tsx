@@ -7,7 +7,7 @@ import { TextReveal } from "@/components/motion/TextReveal";
 import { IdentityCard, type CardData } from "@/features/identity/IdentityCard";
 
 const DEMO: CardData = {
-  name: "seu nome esportivo",
+  name: "seu nome",
   place: "sua cidade · UF",
   registrationNumber: "26-000000-0",
   issuedAt: null,
@@ -22,10 +22,10 @@ const PIECES = [
   { key: "photo", label: "fotografia", content: <span className="block aspect-square w-24 bg-graphite lg:w-32" />, x: "4%", y: "8%", r: -8 },
   { key: "name", label: "nome", content: <span className="text-3xl font-black italic lg:text-5xl">seu nome.</span>, x: "58%", y: "4%", r: 4 },
   { key: "city", label: "cidade", content: <span className="font-serif text-xl lg:text-2xl">sua cidade · UF</span>, x: "66%", y: "40%", r: -3 },
-  { key: "number", label: "registro individual", content: <span className="t-num text-3xl font-black text-acid lg:text-5xl">26-000000-0</span>, x: "6%", y: "62%", r: 2 },
+  { key: "number", label: "seu número", content: <span className="t-num text-3xl font-black text-acid lg:text-5xl">26-000000-0</span>, x: "6%", y: "62%", r: 2 },
   { key: "distance", label: "distância", content: <span className="text-5xl font-black italic lg:text-7xl">42k</span>, x: "40%", y: "70%", r: -6 },
-  { key: "year", label: "ano de entrada", content: <span className="t-num text-4xl font-black lg:text-6xl">2027</span>, x: "78%", y: "72%", r: 7 },
-  { key: "qr", label: "QR code ilustrativo", content: <span className="grid size-20 grid-cols-5 gap-1 bg-black p-2 lg:size-24">{Array.from({ length: 25 }, (_, i) => <span key={i} className={(i * 7 + 3) % 4 ? "bg-white" : ""} />)}</span>, x: "30%", y: "30%", r: 10 },
+  { key: "year", label: "ano que entrou", content: <span className="t-num text-4xl font-black lg:text-6xl">2027</span>, x: "78%", y: "72%", r: 7 },
+  { key: "qr", label: "código para conferir", content: <span className="grid size-20 grid-cols-5 gap-1 bg-black p-2 lg:size-24">{Array.from({ length: 25 }, (_, i) => <span key={i} className={(i * 7 + 3) % 4 ? "bg-white" : ""} />)}</span>, x: "30%", y: "30%", r: 10 },
 ] as const;
 
 /**
@@ -84,8 +84,8 @@ export function IdentityAssembly() {
       <div data-assembly-stage className="relative min-h-[100svh] overflow-hidden pb-16 pt-[calc(var(--header-h)+32px)]">
         <div className="grid-ed relative z-10">
           <p className="t-label col-span-full mb-6 flex items-center gap-3 text-white/60"><span className="t-num text-acid">02</span><span className="h-px w-10 bg-white/40" />meu pace id</p>
-          <TextReveal as="h2" className="t-display col-span-full lg:col-span-6"><span id="identity-title">meu primeiro registro.</span></TextReveal>
-          <p className="t-lead col-span-full mt-6 text-white/75 lg:col-span-4">Seu Pace ID: uma identidade para cada corredor. Individual, permanente e independente de organizadoras ou plataformas de inscrição.</p>
+          <TextReveal as="h2" className="t-display col-span-full lg:col-span-6"><span id="identity-title">sua carteirinha de corredor.</span></TextReveal>
+          <p className="t-lead col-span-full mt-6 text-white/75 lg:col-span-4">Seu nome, sua foto, sua cidade e um número que é só seu. É para sempre e vale em qualquer corrida do Brasil.</p>
         </div>
 
         {/* Peças soltas */}
@@ -107,11 +107,11 @@ export function IdentityAssembly() {
               </div>
             </div>
             <div data-assembly-cta className="mt-6 flex flex-wrap items-center gap-3">
-              <ButtonLink href="/cadastro" variant="white">Crie seu Pace ID</ButtonLink>
+              <ButtonLink href="/cadastro" variant="white">Quero minha carteirinha</ButtonLink>
               <button type="button" onClick={() => setSide((s) => (s === "front" ? "back" : "front"))} className="h-14 border border-white/40 px-5 text-sm font-bold" aria-pressed={side === "back"}>
                 ver {side === "front" ? "verso" : "frente"}
               </button>
-              <p className="t-label w-full text-white/50">Credencial esportiva privada. Não substitui RG, CPF ou qualquer documento civil.</p>
+              <p className="t-label w-full text-white/50">É uma carteirinha de corredor. Não substitui RG nem CPF.</p>
             </div>
           </div>
         </div>

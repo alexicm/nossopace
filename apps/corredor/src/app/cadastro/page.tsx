@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 import { SIGNUP_OPEN } from "@/lib/server/launch";
 import { PreLaunch } from "@/components/sections/PreLaunch";
 
-export const metadata: Metadata = { title: "Crie seu Pace ID", robots: { index: false } };
+export const metadata: Metadata = { title: "Faça sua carteirinha", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function Cadastro() {

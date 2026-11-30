@@ -6,10 +6,10 @@ export interface HeaderStats { validated: number; pending: number; stamps: numbe
 /** Cabeçalho do perfil: foto, nome, registro, local e contadores reais. */
 export function ProfileHeader({ name, photoUrl, registration, place, founder, entryYear, stats }: { name: string; photoUrl: string | null; registration: string; place: string | null; founder: number | null; entryYear: number; stats: HeaderStats }) {
   const items = [
-    { n: stats.validated, l: "resultados validados" },
+    { n: stats.validated, l: "corridas conferidas" },
     { n: stats.pending, l: "em análise" },
-    { n: `${stats.stamps}/${stats.stampsTotal}`, l: "carimbos" },
-    { n: stats.documents, l: "arquivos" },
+    { n: `${stats.stamps}/${stats.stampsTotal}`, l: "medalhas" },
+    { n: stats.documents, l: "documentos" },
   ];
   return (
     <section aria-labelledby="perfil-nome" className="grain grain-light relative overflow-hidden bg-cobalt text-white">
@@ -19,7 +19,7 @@ export function ProfileHeader({ name, photoUrl, registration, place, founder, en
           {photoUrl ? <img src={photoUrl} alt="" className="h-full w-full object-cover grayscale contrast-125" /> : <div className="flex h-full w-full items-end bg-black p-2"><span className="text-6xl font-black italic leading-none text-acid">{name.slice(0, 1).toLowerCase()}</span></div>}
         </div>
         <div className="min-w-0">
-          <p className="font-mono text-xs uppercase tracking-wider text-white">meu corre · pace id <span className="t-num">{registration}</span>{founder ? ` · fundador nº ${founder.toLocaleString("pt-BR")}` : ""}</p>
+          <p className="font-mono text-xs uppercase tracking-wider text-white">meu corre · carteirinha nº <span className="t-num">{registration}</span>{founder ? ` · fundador nº ${founder.toLocaleString("pt-BR")}` : ""}</p>
           <h1 id="perfil-nome" className="mt-2 text-[clamp(2.2rem,5vw,4rem)] font-black italic lowercase leading-[0.9] tracking-[-0.04em]">{name.toLowerCase()}.</h1>
           <p className="mt-2 font-serif text-lg">{place ?? "Brasil"}</p>
         </div>
@@ -40,9 +40,9 @@ export function ProfileHeader({ name, photoUrl, registration, place, founder, en
 export function ProfileTabs({ active }: { active: "resultados" | "conquistas" }) {
   const tabs = [
     { k: "resultados", l: "resultados", href: "/minha-conta" },
-    { k: "conquistas", l: "meu percurso", href: "/minha-conta/conquistas" },
-    { k: "agenda", l: "nosso circuito", soon: true },
-    { k: "desafios", l: "desafios", soon: true },
+    { k: "conquistas", l: "minhas medalhas", href: "/minha-conta/conquistas" },
+    { k: "agenda", l: "calendário", soon: true },
+    { k: "desafios", l: "metas", soon: true },
   ];
   return (
     <nav aria-label="Seções do perfil" className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">

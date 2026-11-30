@@ -42,12 +42,12 @@ export function Passport({ badges, compact = false }: { badges: Badge[]; compact
     });
     return () => mm.revert();
   }, { scope: ref });
-  const groups: Array<[Badge["group"], string]> = [["distancia", "distâncias"], ["especial", "especiais"]];
+  const groups: Array<[Badge["group"], string]> = [["distancia", "por distância"], ["especial", "especiais"]];
   const total = badges.filter((b) => b.unlocked).length;
   return (
     <div ref={ref}>
       <p className="inline-flex items-center gap-2 bg-black px-3 py-1.5 font-mono text-xs font-bold uppercase text-white">
-        <span className="size-2 bg-acid" aria-hidden />{total} de {badges.length} carimbados
+        <span className="size-2 bg-acid" aria-hidden />{total} de {badges.length} medalhas
       </p>
       {groups.map(([g, label]) => {
         const list = badges.filter((b) => b.group === g);
@@ -61,9 +61,9 @@ export function Passport({ badges, compact = false }: { badges: Badge[]; compact
               {list.map((b) => (
                 <li key={b.id} data-unlocked={b.unlocked} className="group relative flex flex-col items-center text-center">
                   <Stamp b={b} size={compact ? 72 : 96} />
-                  <span className="sr-only">{`${b.label} ${b.sub}: ${b.unlocked ? "carimbado" : "ainda não"}. ${b.rule}`}</span>
+                  <span className="sr-only">{`${b.label} ${b.sub}: ${b.unlocked ? "conquistada" : "ainda não"}. ${b.rule}`}</span>
                   {!compact && (
-                    <span aria-hidden className="mt-2 text-[11px] leading-tight text-black/70">{b.unlocked ? (b.unlockedAt ? new Date(b.unlockedAt + "T12:00").toLocaleDateString("pt-BR") : "carimbado") : b.rule}</span>
+                    <span aria-hidden className="mt-2 text-[11px] leading-tight text-black/70">{b.unlocked ? (b.unlockedAt ? new Date(b.unlockedAt + "T12:00").toLocaleDateString("pt-BR") : "conquistada") : b.rule}</span>
                   )}
                 </li>
               ))}
@@ -71,7 +71,7 @@ export function Passport({ badges, compact = false }: { badges: Badge[]; compact
           </section>
         );
       })}
-      <p className="mt-6 text-xs text-black/70">Carimbos só contam resultados reivindicados e validados. Regras públicas e iguais para todos.</p>
+      <p className="mt-6 text-xs text-black/70">Só valem corridas conferidas. As regras são iguais para todo mundo.</p>
     </div>
   );
 }

@@ -12,9 +12,9 @@ export const BRAND = {
   motto: ["o pace é seu.", "o movimento é nosso."],
   purpose: "Transformar o futuro da corrida brasileira.",
   hashtag: "#OMovimentoÉNosso",
-  cta: "Crie sua identidade.",
+  cta: "Quero minha carteirinha.",
   credentialName: "meu pace id",
-  credentialDisclaimer: "Credencial esportiva privada. Não é documento civil oficial.",
+  credentialDisclaimer: "Carteirinha de corredor. Não substitui RG nem CPF.",
   domain: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3800",
   logos: {
     light: "/brand/runz/logos/runz-preto.png", // para fundo claro

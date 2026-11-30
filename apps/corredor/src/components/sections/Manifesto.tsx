@@ -27,11 +27,11 @@ export function Manifesto() {
   }, { scope: root });
 
   return (
-    <section id="manifesto" ref={root} aria-labelledby="manifesto-title" className="relative bg-white pb-28 pt-24 lg:pb-40 lg:pt-36">
+    <section id="por que existimos" ref={root} aria-labelledby="por que existimos-title" className="relative bg-white pb-28 pt-24 lg:pb-40 lg:pt-36">
       <div className="grid-ed">
-        <p className="t-label col-span-full mb-8 flex items-center gap-3"><span className="t-num">01</span><span className="h-px w-10 bg-black" />manifesto</p>
+        <p className="t-label col-span-full mb-8 flex items-center gap-3"><span className="t-num">01</span><span className="h-px w-10 bg-black" />por que existimos</p>
         <TextReveal as="h2" className="t-display col-span-full lg:col-span-10">
-          <span id="manifesto-title">um país em movimento.</span>
+          <span id="por que existimos-title">um país em movimento.</span>
         </TextReveal>
       </div>
       <RaceLine variant="urban" className="my-14 h-[120px] lg:my-20 lg:h-[200px]" />

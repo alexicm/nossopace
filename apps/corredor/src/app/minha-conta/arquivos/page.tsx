@@ -13,8 +13,8 @@ export default async function Arquivos() {
        from athlete_documents doc join document_folders f on f.id = doc.folder_id where doc.athlete_id = $1 and doc.deleted_at is null order by doc.created_at desc`, [identity.athleteId]);
   return (
     <div className="space-y-8">
-      <h1 className="t-h1">minha história.</h1>
-      <p className="max-w-xl font-serif text-lg text-black/70">Arquivo privado: só você acessa. PDF, JPG, PNG ou WebP, até 10 MB. Não envie documentos médicos ou civis que não precise guardar aqui.</p>
+      <div><p className="t-label">minha história</p><h1 className="t-h1">meus documentos.</h1></div>
+      <p className="max-w-xl font-serif text-lg text-black/70">Guarde fotos de certificados, inscrições e números de peito. Só você vê. Fotos ou PDF de até 10 MB. Não precisa enviar RG nem exame médico.</p>
       <ArchiveManager folders={folders} docs={docs} />
     </div>
   );

@@ -15,7 +15,7 @@ import {
 } from "./actions";
 import type { IssuedIdentity } from "./service";
 
-const STEPS = ["sua conta", "sua identificação", "de onde você corre", "sua fotografia", "seu perfil esportivo", "emissão"];
+const STEPS = ["sua conta", "seus dados", "onde você corre", "sua foto", "como você corre", "sua carteirinha"];
 
 export interface OnboardingInitial {
   signedIn: boolean;
@@ -57,7 +57,7 @@ export function Onboarding({ initial }: { initial: OnboardingInitial }) {
     <div className="min-h-[100svh] bg-black text-white">
       <header className="grid-ed h-[var(--header-h)] items-center border-b border-white/10">
         <Link href="/" className="col-span-2" aria-label={`${BRAND.name}, voltar à página inicial`}><Logo tone="light" compact className="text-[20px]" /></Link>
-        <p className="t-label col-span-2 text-right text-white/50 md:col-span-6 lg:col-span-10">meu primeiro registro · Meu Pace ID gratuito</p>
+        <p className="t-label col-span-2 text-right text-white/50 md:col-span-6 lg:col-span-10">sua carteirinha de corredor · grátis</p>
       </header>
       <div className="grid-ed gap-y-10 py-10 lg:py-16">
         <aside className="col-span-full lg:col-span-4">
@@ -133,13 +133,13 @@ function StepAccount({ signedIn, fullName, onSignedIn, onDone }: { signedIn: boo
     <form onSubmit={send} className="space-y-8" noValidate>
       <Field label="seu e-mail" name="email" type="email" autoComplete="email" inputMode="email" required value={email} onChange={(e) => setEmail(e.target.value)} error={err.email} hint="Enviamos um código de 6 dígitos para confirmar." />
       <Primary loading={busy}>Receber código</Primary>
-      <p className="text-sm text-white/50">Já tem identidade? <Link href="/entrar" className="underline">Entrar</Link></p>
+      <p className="text-sm text-white/50">Já tem carteirinha? <Link href="/entrar" className="underline">Entrar</Link></p>
     </form>
   );
   if (!signedIn) return (
     <form onSubmit={verify} className="space-y-8" noValidate>
       {devCode && (
-        <p role="status" className="border border-acid/50 p-3 text-sm text-acid">Modo demonstração (sem serviço de e-mail configurado): o código é <strong className="t-num">{devCode}</strong>.</p>
+        <p role="status" className="border border-acid/50 p-3 text-sm text-acid">Demonstração: o seu código é <strong className="t-num">{devCode}</strong>.</p>
       )}
       <Field label={`código enviado para ${email}`} name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} error={err.code} className="max-w-xs [&_input]:t-num [&_input]:tracking-[0.4em]" />
       <div className="flex flex-wrap items-center gap-4"><Primary loading={busy}>Confirmar</Primary><button type="button" onClick={() => setSent(false)} className="min-h-12 text-sm text-white/60 underline">trocar e-mail</button></div>
@@ -175,10 +175,10 @@ function StepIdentification({ onDone }: { onDone: () => void }) {
   return (
     <form onSubmit={submit} className="space-y-8" noValidate>
       <Field label="CPF" name="cpf" inputMode="numeric" autoComplete="off" value={v.cpf} onChange={(e) => setV({ ...v, cpf: maskCpf(e.target.value) })} error={err.cpf}
-        hint="Usado só para evitar identidades duplicadas. Guardamos uma assinatura criptográfica, nunca o número em texto, e ele não aparece em lugar nenhum." />
+        hint="Só para ninguém ter duas carteirinhas. Seu CPF fica protegido e não aparece em lugar nenhum." />
       <Field label="data de nascimento" name="birthDate" type="date" autoComplete="bday" value={v.birthDate} onChange={(e) => setV({ ...v, birthDate: e.target.value })} error={err.birthDate} max={new Date().toISOString().slice(0, 10)} className="max-w-xs" />
-      <Field label="nome esportivo (opcional)" name="sportName" maxLength={40} value={v.sportName} onChange={(e) => setV({ ...v, sportName: e.target.value })} hint="Como você quer aparecer na carteirinha e no ranking. Sem nome esportivo, usamos seu nome completo." />
-      <p className="text-xs text-white/50">A validação do CPF confere os dígitos verificadores. Ela não comprova identidade civil.</p>
+      <Field label="nome na carteirinha (se quiser outro)" name="sportName" maxLength={40} value={v.sportName} onChange={(e) => setV({ ...v, sportName: e.target.value })} hint="Como você quer aparecer na carteirinha e no ranking. Se deixar vazio, usamos seu nome." />
+      <p className="text-xs text-white/50">Conferimos só se o número do CPF é válido.</p>
       {err.form && <p role="alert" className="text-pink">{err.form}</p>}
       <Primary loading={busy}>Continuar</Primary>
     </form>
@@ -347,15 +347,15 @@ function StepIssue({ onIssued, back }: { onIssued: (i: IssuedIdentity) => void; 
   }
   return (
     <div className="space-y-8">
-      <p className="t-lead text-white/80">Vamos gerar seu número de registro esportivo permanente, criar seu perfil, suas pastas de arquivo e sua carteirinha digital.</p>
+      <p className="t-lead text-white/80">Tudo pronto! Agora vamos fazer sua carteirinha, com um número só seu, para sempre.</p>
       <ul className="space-y-2 text-white/70">
-        <li>— número público independente do CPF</li>
-        <li>— QR code de verificação com token revogável</li>
-        <li>— perfil privado por padrão (você decide o que publicar)</li>
+        <li>— um número de corredor (não é o seu CPF)</li>
+        <li>— um código (QR) para qualquer pessoa conferir que ela é verdadeira</li>
+        <li>— seu perfil começa fechado: você escolhe o que mostrar</li>
       </ul>
       {err && <p role="alert" className="text-pink">{err}</p>}
       <div className="flex flex-wrap items-center gap-4">
-        <Primary onClick={issue} loading={busy}>Emitir minha identidade</Primary>
+        <Primary onClick={issue} loading={busy}>Gerar minha carteirinha</Primary>
         <button type="button" onClick={back} className="min-h-12 text-sm text-white/60 underline">voltar</button>
       </div>
     </div>

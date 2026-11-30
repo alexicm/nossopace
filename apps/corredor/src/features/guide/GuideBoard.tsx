@@ -3,8 +3,8 @@ import { useMemo, useState } from "react";
 import type { Guide, GuideCategory } from "./data";
 
 const CATS: { key: GuideCategory; label: string; short: string }[] = [
-  { key: "MARATHON", label: "Maratonas", short: "42,195 km" },
-  { key: "HALF_MARATHON", label: "Meias-maratonas", short: "21,097 km" },
+  { key: "MARATHON", label: "Maratonas", short: "42 km" },
+  { key: "HALF_MARATHON", label: "Meias-maratonas", short: "21 km" },
   { key: "10K", label: "10 km", short: "10 km" },
   { key: "5K", label: "5 km", short: "5 km" },
 ];
@@ -12,7 +12,7 @@ const CATS: { key: GuideCategory; label: string; short: string }[] = [
 function Rp({ n }: { n: number | null }) {
   if (n === null) return <span className="text-black/60">—</span>;
   return (
-    <span className="inline-flex items-center gap-1" role="img" aria-label={`Perfil de RP ${n} de 5`}>
+    <span className="inline-flex items-center gap-1" role="img" aria-label={`Boa para bater recorde: ${n} de 5`}>
       {[1, 2, 3, 4, 5].map((i) => <span key={i} aria-hidden className={`h-3 w-3 ${i <= n ? "bg-black" : "border border-black/35"}`} />)}
     </span>
   );
@@ -30,12 +30,13 @@ export function GuideBoard({ guide }: { guide: Guide }) {
     <section aria-labelledby="guide-title" className="bg-paper py-20 lg:py-28">
       <div className="grid-ed gap-y-8">
         <div className="col-span-full lg:col-span-7">
-          <p className="t-label mb-6 flex items-center gap-3"><span className="t-num">{guide.year}</span><span className="h-px w-10 bg-black" />guia nosso pace</p>
+          <p className="t-label mb-6 flex items-center gap-3"><span className="t-num">{guide.year}</span><span className="h-px w-10 bg-black" />guia de corridas</p>
           <h2 id="guide-title" className="t-h1">as melhores corridas de rua do brasil.</h2>
-          <p className="t-lead mt-6 max-w-2xl">{guide.criteria}</p>
+          <p className="t-lead mt-6 max-w-2xl">As 20 melhores corridas de cada distância para fazer seu melhor tempo: lugares planos, clima bom e boa organização.</p>
+          <details className="mt-4 max-w-2xl text-sm"><summary className="cursor-pointer font-bold underline">como escolhemos</summary><p className="mt-2 text-black/80">{guide.criteria}</p></details>
         </div>
         <aside className="col-span-full self-end border-l-2 border-black pl-4 text-sm lg:col-span-4 lg:col-start-9">
-          <p className="font-mono text-xs uppercase">nota de calendário</p>
+          <p className="font-mono text-xs uppercase">bom saber</p>
           <p className="mt-2">{guide.calendarNote}</p>
         </aside>
 
@@ -57,8 +58,8 @@ export function GuideBoard({ guide }: { guide: Guide }) {
           </label>
         </div>
 
-        <div role="tabpanel" aria-label={`Top 20 ${current.label}`} className="col-span-full">
-          <p className="mb-4 font-mono text-xs uppercase text-black/75">top 20 · {current.label.toLowerCase()} · {current.short}{uf ? ` · ${uf}` : ""} · {list.length} {list.length === 1 ? "prova" : "provas"}</p>
+        <div role="tabpanel" aria-label={`As 20 melhores: ${current.label}`} className="col-span-full">
+          <p className="mb-4 font-mono text-xs uppercase text-black/75">as 20 melhores · {current.label.toLowerCase()} · {current.short}{uf ? ` · ${uf}` : ""} · {list.length} {list.length === 1 ? "prova" : "provas"}</p>
           {list.length === 0 ? (
             <p className="py-10 text-lg">Nenhuma prova deste estado nesta distância.</p>
           ) : (
@@ -74,7 +75,7 @@ export function GuideBoard({ guide }: { guide: Guide }) {
                   </div>
                   <p className="col-start-2 text-sm leading-snug text-black/80 md:col-start-auto">{e.highlight ?? "—"}</p>
                   <div className="col-start-2 flex items-center gap-2 md:col-start-auto md:justify-end">
-                    <span className="font-mono text-[11px] uppercase md:hidden">perfil RP</span><Rp n={e.rp} />
+                    <span className="font-mono text-[11px] uppercase md:hidden">boa p/ recorde</span><Rp n={e.rp} />
                   </div>
                 </li>
               ))}
@@ -82,7 +83,7 @@ export function GuideBoard({ guide }: { guide: Guide }) {
           )}
         </div>
 
-        <p className="col-span-full text-xs text-black/75">{guide.sourceNote} Perfil RP: potencial de recorde pessoal, de 1 a 5.</p>
+        <p className="col-span-full text-xs text-black/75">{guide.sourceNote} Quadradinhos pretos: quanto a corrida ajuda a fazer seu melhor tempo (1 a 5). Plana, clima bom e bem medida = mais quadradinhos.</p>
       </div>
     </section>
   );

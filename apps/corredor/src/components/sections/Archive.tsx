@@ -61,10 +61,10 @@ export function Archive() {
     <section ref={root} aria-labelledby="archive-title" className="grain grain-light bg-paper py-24 lg:py-36">
       <div className="grid-ed gap-y-12">
         <div className="col-span-full lg:col-span-4">
-          <p className="t-label mb-6 flex items-center gap-3"><span className="t-num">06</span><span className="h-px w-10 bg-black" />minha história</p>
+          <p className="t-label mb-6 flex items-center gap-3"><span className="t-num">06</span><span className="h-px w-10 bg-black" />meus documentos</p>
           <TextReveal as="h2" className="t-h1"><span id="archive-title">sua história. nossa memória.</span></TextReveal>
-          <p className="t-lead mt-6 max-w-md">Nenhuma conquista deveria ser esquecida. Certificados, inscrições, números de peito e fotografias num arquivo privado que só você acessa.</p>
-          <p className="mt-4 font-mono text-xs uppercase text-black/75">disponível agora na área pessoal · documentos médicos ou civis não são pedidos no cadastro</p>
+          <p className="t-lead mt-6 max-w-md">Nenhuma conquista deveria se perder. Guarde certificados, inscrições, números de peito e fotos. Só você vê.</p>
+          <p className="mt-4 font-mono text-xs uppercase text-black/75">já funciona na sua área · não pedimos RG nem exame médico</p>
         </div>
 
         {/* Pasta kraft */}
@@ -73,13 +73,13 @@ export function Archive() {
             <div aria-hidden className="absolute -right-3 top-10 h-[88%] w-10 bg-kraft-deep [clip-path:polygon(0_0,100%_4%,100%_96%,0_100%)]" />
             <div aria-hidden className="absolute -top-6 right-16 h-8 w-32 bg-kraft [clip-path:polygon(10%_0,90%_0,100%_100%,0_100%)]" />
             <div className="relative bg-kraft p-6 pb-8 text-black shadow-[0_30px_60px_-30px_rgba(0,0,0,.45)] sm:p-9">
-              <p className="font-mono text-xs leading-tight">edição 2027.<br />{BRAND.name} club running club</p>
+              <p className="font-mono text-xs leading-tight">edição 2027.<br />{BRAND.name} · corredores do brasil</p>
               <p className="mt-6 max-w-[60%] text-[clamp(2.2rem,5vw,3.6rem)] font-black leading-[0.9] tracking-[-0.04em]">Arquivo<br />Esportivo</p>
 
               {/* Etiqueta serrilhada */}
               <div data-ticket aria-hidden className="absolute right-[34%] top-[26%] hidden rotate-[-14deg] sm:block">
                 <div className="serrated bg-[#F5C6D8] px-6 py-3 font-mono text-black">
-                  <p className="text-lg font-bold tracking-wide">({BRAND.name.toUpperCase()}, EST 2027)</p>
+                  <p className="text-lg font-bold tracking-wide">({BRAND.name.toUpperCase()}, DESDE 2027)</p>
                   <p className="text-[10px] uppercase tracking-widest">ritmo · constância · brasil</p>
                 </div>
               </div>
@@ -94,7 +94,7 @@ export function Archive() {
                 </svg>
                 <div className="rounded-[10px] border border-white/70 bg-white/55 p-2.5 shadow-[0_18px_30px_-12px_rgba(0,0,0,.45)] backdrop-blur-[1px]">
                   <div className="mx-auto mb-2 h-2 w-14 rounded-full bg-black/10" />
-                  <IdentityCard illustrative data={{ name: "seu nome esportivo", place: "sua cidade · UF", registrationNumber: "26-000000-0", issuedAt: null, entryYear: 2027, founderNumber: 1, status: "ILUSTRATIVA", photoUrl: null, qrSvg: null }} />
+                  <IdentityCard illustrative data={{ name: "seu nome", place: "sua cidade · UF", registrationNumber: "26-000000-0", issuedAt: null, entryYear: 2027, founderNumber: 1, status: "ILUSTRATIVA", photoUrl: null, qrSvg: null }} />
                 </div>
               </div>
 

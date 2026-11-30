@@ -4,24 +4,24 @@ import { ClaimFinder } from "@/features/results/ClaimFinder";
 import { WithdrawButton } from "@/features/results/WithdrawButton";
 
 export const dynamic = "force-dynamic";
-const STATUS: Record<string, string> = { APPROVED: "validado", PENDING: "em análise", EVIDENCE_REQUESTED: "falta evidência", REJECTED: "não aprovado" };
+const STATUS: Record<string, string> = { APPROVED: "conferido ✓", PENDING: "conferindo", EVIDENCE_REQUESTED: "falta comprovante", REJECTED: "não aprovado" };
 
 export default async function Resultados() {
   const p = await loadProfile();
   return (
     <div className="space-y-12">
       <div>
-        <h1 className="t-h1">encontre seus resultados.</h1>
-        <p className="mt-3 max-w-2xl font-serif text-lg text-black/80">Buscamos na base de resultados oficiais importados de fontes autorizadas. Você confirma o que é seu com o número de peito, e a equipe valida. Nada é vinculado só pelo nome.</p>
-        <p className="mt-2 font-mono text-xs uppercase text-black/70">base em validação · prévia local</p>
+        <div><p className="t-label">encontrar resultados</p><h1 className="t-h1">ache suas corridas.</h1></div>
+        <p className="mt-3 max-w-2xl font-serif text-lg text-black/80">1. Procure seu nome. 2. Toque em “é meu” e informe o número de peito. 3. Nossa equipe confere e o tempo vai para o seu perfil.</p>
+        <p className="mt-2 font-mono text-xs uppercase text-black/70">só juntamos uma corrida ao seu perfil depois de conferir</p>
       </div>
       <section aria-labelledby="busca" className="border-2 border-black p-6">
         <h2 id="busca" className="sr-only">Buscar resultados</h2>
         <ClaimFinder defaultName={p.identity.name} documents={p.docs} />
       </section>
       <section aria-labelledby="pedidos">
-        <h2 id="pedidos" className="t-h2">meus pedidos.</h2>
-        {p.claims.length === 0 ? <p className="mt-3 text-black/70">Nenhum pedido ainda.</p> : (
+        <h2 id="pedidos" className="t-h2">pedidos que você fez.</h2>
+        {p.claims.length === 0 ? <p className="mt-3 text-black/70">Você ainda não pediu nenhuma corrida.</p> : (
           <ul className="mt-4 divide-y divide-black/10 border-y border-black/10">
             {p.claims.map((c) => (
               <li key={c.resultId} className="grid gap-2 py-4 sm:grid-cols-[1fr_auto_auto] sm:items-center sm:gap-6">

@@ -6,13 +6,13 @@ import { loadGuide } from "@/features/guide/data";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Nosso Circuito · calendário nacional", description: "Calendário nacional de corridas de rua por estado, cidade, distância e período.", alternates: { canonical: "/eventos" } };
+export const metadata: Metadata = { title: "Calendário e guia de corridas", description: "Calendário nacional de corridas de rua por estado, cidade, distância e período.", alternates: { canonical: "/eventos" } };
 
 export default async function EventosPage() {
   const guide = await loadGuide();
   return (
     <>
-      <PageHero label="nosso circuito" title="um país em movimento." lead="O calendário abre com provas confirmadas pelas organizações. Não publicamos datas que não foram confirmadas." />
+      <PageHero label="nosso circuito · calendário de corridas" title="um país em movimento." lead="Onde correr no Brasil. As melhores corridas de cada distância e, em breve, as datas de todas elas." />
       {guide && <GuideBoard guide={guide} />}
       <Calendar />
     </>

@@ -52,18 +52,18 @@ export function Ranking() {
         </div>
         <div className="col-span-full grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="t-label text-white/50">classificações previstas</p>
+            <p className="t-label text-white/50">tipos de ranking</p>
             <ul className="mt-4 flex flex-wrap gap-2">{SCOPES.map((s) => <li key={s} className="border border-white/25 px-3 py-1.5 text-sm">{s}</li>)}</ul>
             <div className="mt-10 grid gap-6 text-sm text-white/75 md:grid-cols-2">
-              <div><p className="font-bold text-white">ranking histórico</p><p className="mt-2 font-serif text-base">Todas as marcas registradas de cada atleta ao longo do tempo, para acompanhar a evolução.</p></div>
-              <div><p className="font-bold text-white">ranking classificatório</p><p className="mt-2 font-serif text-base">Uma temporada, com regras públicas: percurso certificado, tempo oficial e categorias que não se misturam.</p></div>
+              <div><p className="font-bold text-white">ranking histórico</p><p className="mt-2 font-serif text-base">Todos os seus tempos ao longo dos anos, para ver o quanto você melhorou.</p></div>
+              <div><p className="font-bold text-white">ranking da temporada</p><p className="mt-2 font-serif text-base">Os melhores tempos do ano, com regras iguais para todos e cada categoria no seu lugar.</p></div>
             </div>
-            <p className="mt-8 font-serif text-white/60">Resultados históricos entram aos poucos, de fontes autorizadas. Você poderá reivindicar e validar os seus. Nem tudo estará disponível no lançamento.</p>
+            <p className="mt-8 font-serif text-white/60">Os resultados entram aos poucos, sempre com autorização de quem cronometrou a corrida. Você acha os seus, mostra que são seus e eles vão para a sua carteirinha.</p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <div className="flex items-center justify-between border-b border-white/20 pb-3">
               <p className="font-bold">{DISTANCES.find((d) => d.key === active)!.label} · nacional</p>
-              <Tag tone="pink">demonstração ilustrativa</Tag>
+              <Tag tone="pink">exemplo</Tag>
             </div>
             <ol aria-label="Exemplo ilustrativo de ranking, sem dados reais">
               {DEMO_ROWS.map((n, i) => (
@@ -74,7 +74,7 @@ export function Ranking() {
                 </li>
               ))}
             </ol>
-            <div className="mt-8"><ButtonLink href="/ranking" variant="white">Conhecer o Nosso Ranking</ButtonLink></div>
+            <div className="mt-8"><ButtonLink href="/ranking" variant="white">Ver o ranking</ButtonLink></div>
           </div>
         </div>
       </div>
