@@ -31,7 +31,7 @@ export default async function AdminAssessorias({ searchParams }: { searchParams:
             return (
               <li key={String(c.id)}>
                 <Link href={`/admin/assessorias/${c.id}`} className="block border-2 border-black bg-white p-4 transition-transform hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#000]">
-                  <div className="flex flex-wrap items-center gap-2"><StatusTag tone={st[0]}>{st[1]}</StatusTag><StatusTag tone={c.level === "CNPJ_VERIFICADO" ? "ok" : "mute"}>{LV[String(c.level)]}</StatusTag>{c.cnpj ? <StatusTag tone={c.cnpj_status === "ATIVA" ? "info" : "wait"}>CNPJ {c.cnpj_status === "ATIVA" ? "ativo" : "a conferir"}</StatusTag> : <StatusTag tone="mute">sem CNPJ</StatusTag>}</div>
+                  <div className="flex flex-wrap items-center gap-2"><StatusTag tone={st[0]}>{st[1]}</StatusTag><StatusTag tone={c.level === "CNPJ_VERIFICADO" ? "ok" : "mute"}>{LV[String(c.level)]}</StatusTag>{c.cnpj_status ? <StatusTag tone={c.cnpj_status === "ATIVA" ? "info" : "wait"}>CNPJ {c.cnpj_status === "ATIVA" ? "ativo" : "a conferir"}</StatusTag> : <StatusTag tone="mute">sem CNPJ</StatusTag>}</div>
                   <p className="mt-2 text-lg font-black">{String(c.name)}</p>
                   <p className="text-sm">{KINDS[c.kind as keyof typeof KINDS]} · {String(c.city)}/{String(c.uf).trim()}{c.instagram ? ` · @${c.instagram}` : ""}{c.members_range ? ` · ${c.members_range} alunos` : ""}</p>
                   <p className="mt-1 font-mono text-xs text-black/70">desde {fmtDate(String(c.created_at))} · {Number(c.aliases)} nome(s) de equipe ligado(s)</p>

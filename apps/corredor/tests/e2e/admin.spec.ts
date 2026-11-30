@@ -27,3 +27,14 @@ test("painel de exemplo: fila de pedidos aparece, mas os botões não funcionam"
   await expect(page.getByText(/Painel de exemplo: você vê a fila/)).toBeVisible();
   for (const b of await page.getByRole("button", { name: "aprovar" }).all()) await expect(b).toBeDisabled();
 });
+
+test("painel de exemplo: todas as telas abrem, sem rolagem lateral e sem violações sérias de acessibilidade", async ({ page }) => {
+  await page.goto("/admin/demo");
+  for (const u of ["/admin/corredores", "/admin/lgpd", "/admin/assessorias", "/admin/empresas", "/admin/pedidos?fila=decididos"]) {
+    const r = await page.goto(u);
+    expect(r?.status(), u).toBe(200);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), u).toBe(true);
+    const axe = await new AxeBuilder({ page }).analyze();
+    expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${u} ${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
+  }
+});
