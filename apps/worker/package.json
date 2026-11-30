@@ -1,0 +1,18 @@
+{
+  "name": "@trb/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@trb/shared": "workspace:*",
+    "@trb/database": "workspace:*",
+    "@trb/extraction-engine": "workspace:*",
+    "@trb/integrity-engine": "workspace:*",
+    "@trb/adapters": "workspace:*",
+    "@trb/ranking-engine": "workspace:*"
+  }
+}

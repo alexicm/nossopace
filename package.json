@@ -1,0 +1,34 @@
+{
+  "name": "top-results-br",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Running Data Platform: infraestrutura de aquisição, integridade e ranking de resultados de corrida de rua no Brasil",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "dev:web": "pnpm --filter @trb/web dev",
+    "worker": "pnpm --filter @trb/worker start",
+    "db:migrate:test": "vitest run packages/database"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.64.1",
+    "@trb/adapters": "workspace:*",
+    "@trb/ai-engine": "workspace:*",
+    "@trb/database": "workspace:*",
+    "@trb/extraction-engine": "workspace:*",
+    "@trb/integrity-engine": "workspace:*",
+    "@trb/ranking-engine": "workspace:*",
+    "@trb/shared": "workspace:*",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

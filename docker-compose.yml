@@ -1,0 +1,11 @@
+# Worker em container (produção/staging). Dev local não precisa de Docker (PGlite).
+services:
+  worker:
+    image: node:24-alpine
+    working_dir: /app
+    volumes: [".:/app"]
+    env_file: .env
+    command: sh -c "corepack enable && pnpm install --frozen-lockfile && pnpm worker jobs"
+    mem_limit: 1g
+    cpus: 1.0
+    restart: "no"

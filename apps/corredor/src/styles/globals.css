@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* ---------- Tokens ---------- */
+@theme {
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-graphite: #1d1d1d;
+  --color-offwhite: #efe8da;
+  --color-acid: #b8f705;
+  --color-pink: #ff025a;
+  --color-mute: #6b6b6b;
+  /* Brasil (mix RUNZ × Brasil, referências de cartaz em papel recortado) */
+  --color-cobalt: #1d3fd8;
+  --color-cobalt-deep: #142a8f;
+  --color-sun: #ffc629;
+  --color-flag: #0a9a4a;
+  --color-kraft: #cdb594;
+  --color-kraft-deep: #b89c76;
+  --color-paper: #f4eee2;
+  /* Pista de atletismo */
+  --color-track: #b8322c;
+  --color-track-deep: #8f2420;
+  --color-infield: #1f3a2b;
+  --color-sheet: #fbf6ec;
+  --color-mute-dark: #9a9a9a;
+  --color-line: #d9d9d9;
+  --color-line-dark: #2e2e2e;
+  --font-sans: var(--font-vietnam), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-gambetta), ui-serif, Georgia, serif;
+  --font-marker: var(--font-marker), "Comic Sans MS", cursive;
+  --font-hand: var(--font-hand), cursive;
+  --font-mono: var(--font-mono), ui-monospace, Menlo, monospace;
+  --ease-race: cubic-bezier(0.76, 0, 0.18, 1);
+  --ease-out-race: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --margin: clamp(16px, 4vw, 64px);
+  --cols: 4;
+  /* Escala tipográfica (clamp) */
+  --t-mega: clamp(3.4rem, 13.5vw, 15rem);
+  --t-display: clamp(2.6rem, 8vw, 8.5rem);
+  --t-h1: clamp(2.2rem, 5.6vw, 5.5rem);
+  --t-h2: clamp(1.8rem, 3.8vw, 3.6rem);
+  --t-lead: clamp(1.15rem, 1.6vw, 1.6rem);
+  --t-body: clamp(1rem, 1.05vw, 1.125rem);
+  --t-mini: 0.75rem;
+  --header-h: 64px;
+}
+@media (min-width: 768px) { :root { --cols: 8; } }
+@media (min-width: 1100px) { :root { --cols: 12; --header-h: 76px; } }
+
+html { background: var(--color-white); color: var(--color-black); -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+::selection { background: var(--color-acid); color: var(--color-black); }
+:focus-visible { outline: 2px solid var(--color-pink); outline-offset: 3px; }
+
+/* ---------- Grid editorial ---------- */
+.grid-ed { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); padding-inline: var(--margin); }
+
+/* ---------- Tipografia ---------- */
+.t-mega, .t-display, .t-h1, .t-h2 { font-weight: 900; font-style: italic; text-transform: lowercase; letter-spacing: -0.045em; line-height: 0.88; font-kerning: none; }
+.t-mega { font-size: var(--t-mega); }
+.t-display { font-size: var(--t-display); }
+.t-h1 { font-size: var(--t-h1); line-height: 0.92; }
+.t-h2 { font-size: var(--t-h2); line-height: 0.95; letter-spacing: -0.035em; }
+.t-lead { font-family: var(--font-serif); font-size: var(--t-lead); line-height: 1.35; font-weight: 400; }
+.t-serif { font-family: var(--font-serif); }
+.t-label { font-size: var(--t-mini); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+.t-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* Sublinhado de destaque (animado via GSAP: scaleX) */
+.mark { position: relative; white-space: nowrap; }
+.mark::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.04em; height: 0.12em; background: var(--color-acid); transform-origin: left; transform: scaleX(var(--mark, 1)); z-index: -1; }
+
+/* Máscara de linha (SplitText mask) */
+.line-mask { overflow: clip; display: block; }
+
+/* Utilidades */
+.hairline { border-color: var(--color-line); }
+.on-dark .hairline { border-color: var(--color-line-dark); }
+.safe-bottom { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Papel ---------- */
+/* Granulado de papel: ruído SVG inline, aplicado como camada (mix-blend multiply). */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: .32; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.grain-light::after { opacity: .18; }
+/* Borda de papel recortado (filtro definido em PaperDefs) */
+.paper-cut { filter: url(#paper-edge); }
+.paper-torn { filter: url(#paper-torn); }
+.font-marker { font-family: var(--font-marker); }
+.font-hand { font-family: var(--font-hand); }
+.font-mono { font-family: var(--font-mono); }
+/* Moldura de selo: furos só na borda (o conteúdo interno recebe fundo de papel). */
+.stamp-frame { --s: 18px; padding: calc(var(--s) * .9); background: radial-gradient(circle, transparent calc(var(--s) * .28), currentColor calc(var(--s) * .28 + .5px)) 50% 50% / var(--s) var(--s); }
+.stamp-frame > * { background: var(--color-paper); }
+/* Ticket serrilhado (etiqueta de selo) */
+.serrated { --t: 9px; -webkit-mask: radial-gradient(circle var(--t) at var(--t) 50%, #0000 98%, #000) calc(var(--t) * -1) 0 / calc(var(--t) * 2) 100% repeat-y, linear-gradient(#000 0 0); -webkit-mask-composite: source-in;
+  mask: conic-gradient(from 45deg at left, #0000 25%, #000 0) 0 50% / 51% calc(var(--t) * 1.4) repeat-y, conic-gradient(from -135deg at right, #0000 25%, #000 0) 100% 50% / 51% calc(var(--t) * 1.4) repeat-y; }

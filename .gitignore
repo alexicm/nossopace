@@ -1,0 +1,25 @@
+node_modules
+.next
+dist
+coverage
+.env
+.env.*
+!.env.example
+.vercel
+.supabase
+data/raw
+data/exports
+*.log
+.DS_Store
+
+# Bancos e arquivos locais
+data/
+apps/*/data/
+*.tsbuildinfo
+test-results/
+playwright-report/
+# Fora do Nosso Pace (programa Nossos Talentos, a idealizar com a BORA)
+_isolado/
+# Material interno (não vai para repositório público)
+apps/corredor/brand-source/
+docs/referencias/
