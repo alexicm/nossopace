@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatPace, formatRaceTime } from "@trb/shared";
+import { RankingSearch } from "@/features/ranking/SearchRunner";
 import { SIMULATED_DATA } from "@/lib/server/simulation";
 import { RunzStars, Strip } from "@/components/paper/Paper";
 import { CompareTime } from "@/features/ranking/CompareTime";
@@ -71,11 +72,7 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
               ))}
             </h1>
           </div>
-          <form action="/ranking" className="col-span-full flex max-w-3xl bg-white text-black lg:col-span-8" role="search">
-            <label htmlFor="rk-q" className="sr-only">Nome do corredor ou da corrida</label>
-            <input id="rk-q" name="q" defaultValue={sp.q ?? ""} placeholder="procure seu nome ou uma corrida" className="h-16 min-w-0 flex-1 bg-transparent px-5 text-lg font-bold outline-none" />
-            <button className="bg-black px-6 font-black text-white">buscar</button>
-          </form>
+          <RankingSearch defaultValue={sp.q ?? ""} total={cov.finished} events={cov.events} />
           <dl className="col-span-full grid grid-cols-2 gap-px bg-white/25 sm:grid-cols-4 lg:col-span-10">
             {[
               [cov.finished.toLocaleString("pt-BR"), "chegadas registradas"],
@@ -96,7 +93,7 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
       {/* Busca */}
       {found && (
         <section aria-labelledby="busca-res" className="grid-ed gap-y-4 bg-paper py-12">
-          <h2 id="busca-res" className="t-h2 col-span-full">resultados para “{sp.q}”.</h2>
+          <h2 id="busca-res" className="t-h2 col-span-full scroll-mt-28">resultados para “{sp.q}”.</h2>
           <p className="col-span-full text-sm text-black/75">Nomes iguais podem ser pessoas diferentes. Cada linha é uma chegada. Para juntar as suas, entre na sua área e diga “essa corrida é minha”.</p>
           <ul className="col-span-full divide-y divide-black/10 border-y border-black/10 bg-white">
             {found.events.map((e) => <li key={e.slug + e.year} className="p-4"><Link href={`/ranking/provas/${e.slug}/${e.year}`} className="font-black italic underline">{e.event} {e.year}</Link> <span className="text-sm text-black/70">· corrida · {e.finishers} chegadas</span></li>)}
